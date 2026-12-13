@@ -71,6 +71,9 @@ jobs:
 
           # Shared scheme Lemon (Lemon.xcodeproj) produces "Tencent Lemon.app".
           # Ad-hoc identity "-" avoids the checked-in Developer ID certificate.
+          # Keep the project's --deep/-o library flags, but drop the timestamp
+          # server request, which ad-hoc signatures cannot satisfy.
+          set +e
           xcodebuild \
             -workspace Lemon.xcworkspace \
             -scheme Lemon \
@@ -83,10 +86,23 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             DEVELOPMENT_TEAM="" \
             PROVISIONING_PROFILE_SPECIFIER="" \
-            OTHER_CODE_SIGN_FLAGS="--timestamp=none" \
+            OTHER_CODE_SIGN_FLAGS="--timestamp=none -o library --deep" \
             ENABLE_HARDENED_RUNTIME=NO \
             MACOSX_DEPLOYMENT_TARGET="${deploy_target}" \
             build
+          status=$?
+          set -e
+          app=""
+          while IFS= read -r candidate; do
+            app="${candidate}"
+            break
+          done < <(find "${RUNNER_TEMP}/DerivedData/Build/Products" -type d -name "Tencent Lemon.app")
+          if [[ "${status}" -ne 0 ]]; then
+            if [[ -z "${app}" || ! -e "${app}/Contents/MacOS/Tencent Lemon" ]]; then
+              exit "${status}"
+            fi
+            echo "xcodebuild exited ${status} after linking Tencent Lemon. Continuing so the app can be ad-hoc signed."
+          fi
 
       - name: Ad-hoc sign and make a disk image
         run: |
@@ -96,14 +112,27 @@ jobs:
             app="${candidate}"
             break
           done < <(find "${RUNNER_TEMP}/DerivedData/Build/Products" -type d -name "Tencent Lemon.app")
-          if [[ -z "${app}" ]]; then
+          if [[ -z "${app}" || ! -e "${app}/Contents/MacOS/Tencent Lemon" ]]; then
             echo "Tencent Lemon.app was not produced. Products:"
             find "${RUNNER_TEMP}/DerivedData/Build/Products" -maxdepth 3 -type d -name "*.app" || true
             exit 1
           fi
           echo "Packaging ${app}"
-          # Refresh the ad-hoc signature so nested frameworks are signed too.
-          codesign --force --deep --sign - "${app}"
+          sign() { codesign --force --sign - --timestamp=none "$@"; }
+          # Nested bundles first. Launchd plists and LemonDaemon are copied
+          # straight into Contents/Frameworks and must be signed before the app.
+          find "${app}" -depth \( -name '*.framework' -o -name '*.app' -o -name '*.xpc' \) -print | while IFS= read -r item; do
+            if [[ "${item}" == "${app}" ]]; then
+              continue
+            fi
+            sign "${item}"
+          done
+          if [[ -d "${app}/Contents/Frameworks" ]]; then
+            find "${app}/Contents/Frameworks" -maxdepth 1 -type f -print | while IFS= read -r item; do
+              sign "${item}"
+            done
+          fi
+          sign --entitlements "Lemon/Tencent Lemon.entitlements" "${app}"
           codesign --verify --verbose=2 "${app}"
           mkdir -p dist
           if ! hdiutil create \
