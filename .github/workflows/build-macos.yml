@@ -1,0 +1,126 @@
+name: Build macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - m6-cpu-temp
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: lemon-cleaner-m6-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          set -euo pipefail
+          if [[ -d /Applications/Xcode.app ]]; then
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
+          xcodebuild -version
+
+      - name: Install CocoaPods if needed
+        run: |
+          set -euo pipefail
+          # Pods are vendored and Podfile.lock already matches Manifest.lock.
+          if [[ -d Pods/Pods.xcodeproj ]] && diff -q Podfile.lock Pods/Manifest.lock >/dev/null; then
+            echo "Vendored Pods match Podfile.lock; skipping pod install."
+            exit 0
+          fi
+          if ! command -v pod >/dev/null 2>&1; then
+            brew install cocoapods
+          fi
+          pod install
+
+      - name: Build Lemon Release
+        run: |
+          set -euo pipefail
+
+          # Current macOS SDKs no longer ship libstdc++.tbd. Lemon and
+          # LemonMonitor still link it; point that name at libc++ when absent.
+          sdk_lib="$(xcrun --sdk macosx --show-sdk-path)/usr/lib"
+          if [[ ! -e "${sdk_lib}/libstdc++.tbd" && -e "${sdk_lib}/libc++.tbd" ]]; then
+            sudo ln -sf libc++.tbd "${sdk_lib}/libstdc++.tbd"
+          fi
+
+          # The project deployment target is 10.11, which current Xcode rejects.
+          # Use the SDK minimum so Release still compiles on macos-latest.
+          deploy_target="12.0"
+          sdk_settings="$(xcrun --sdk macosx --show-sdk-path)/SDKSettings.json"
+          if [[ -f "${sdk_settings}" ]]; then
+            parsed="$(plutil -extract MinimalDeploymentTarget raw "${sdk_settings}" 2>/dev/null || true)"
+            if [[ -z "${parsed}" ]]; then
+              parsed="$(plutil -extract MinimumDeploymentTarget raw "${sdk_settings}" 2>/dev/null || true)"
+            fi
+            if [[ -n "${parsed}" ]]; then
+              deploy_target="${parsed}"
+            fi
+          fi
+          echo "MACOSX_DEPLOYMENT_TARGET=${deploy_target}"
+
+          # Shared scheme Lemon (Lemon.xcodeproj) produces "Tencent Lemon.app".
+          # Ad-hoc identity "-" avoids the checked-in Developer ID certificate.
+          xcodebuild \
+            -workspace Lemon.xcworkspace \
+            -scheme Lemon \
+            -configuration Release \
+            -destination "generic/platform=macOS" \
+            -derivedDataPath "${RUNNER_TEMP}/DerivedData" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            OTHER_CODE_SIGN_FLAGS="--timestamp=none" \
+            ENABLE_HARDENED_RUNTIME=NO \
+            MACOSX_DEPLOYMENT_TARGET="${deploy_target}" \
+            build
+
+      - name: Ad-hoc sign and make a disk image
+        run: |
+          set -euo pipefail
+          app=""
+          while IFS= read -r candidate; do
+            app="${candidate}"
+            break
+          done < <(find "${RUNNER_TEMP}/DerivedData/Build/Products" -type d -name "Tencent Lemon.app")
+          if [[ -z "${app}" ]]; then
+            echo "Tencent Lemon.app was not produced. Products:"
+            find "${RUNNER_TEMP}/DerivedData/Build/Products" -maxdepth 3 -type d -name "*.app" || true
+            exit 1
+          fi
+          echo "Packaging ${app}"
+          # Refresh the ad-hoc signature so nested frameworks are signed too.
+          codesign --force --deep --sign - "${app}"
+          codesign --verify --verbose=2 "${app}"
+          mkdir -p dist
+          if ! hdiutil create \
+            -volname "Tencent Lemon" \
+            -srcfolder "${app}" \
+            -ov \
+            -format UDZO \
+            "dist/lemon-cleaner-m6.dmg"; then
+            echo "hdiutil failed; zipping the app instead."
+            rm -f "dist/lemon-cleaner-m6.dmg"
+            ditto -c -k --keepParent "${app}" "dist/lemon-cleaner-m6.zip"
+          fi
+          ls -lh dist
+
+      - name: Upload lemon-cleaner-m6
+        uses: actions/upload-artifact@v4
+        with:
+          name: lemon-cleaner-m6
+          path: dist/lemon-cleaner-m6.*
+          if-no-files-found: error
