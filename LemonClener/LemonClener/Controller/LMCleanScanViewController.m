@@ -33,6 +33,7 @@
 #import <QMUICommon/RatingUtils.h>
 #import <QMUICommon/LemonSuiteUserDefaults.h>
 #import <QMUICommon/FullDiskAccessPermissionViewController.h>
+#import <QMUICommon/QMBaseWindowController.h>
 #import "LemonVCModel.h"
 #import <QMUICommon/QMButton.h>
 #import "LMMaskView.h"
@@ -344,10 +345,6 @@
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(updateShowToolBtnState:)
                                                  name:UPDATE_SHOW_TOOL_VIEW_BTN_STATE
-                                               object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(backAction)
-                                                 name:LM_FILE_MOVE_DID_START_NOTIFICATION
                                                object:nil];
 
     [[NSDistributedNotificationCenter defaultCenter] addObserver:self

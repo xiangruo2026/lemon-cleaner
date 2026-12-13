@@ -37,6 +37,7 @@
 #import <Masonry/Masonry.h>
 #import <QMCoreFunction/LanguageHelper.h>
 #import <QMUICommon/LMAppThemeHelper.h>
+#import <QMUICommon/QMBaseWindowController.h>
 #import "LemonVCModel.h"
 
 #define kItemIdDownloadSubItemID @"1007"
@@ -140,7 +141,6 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(scanDidEnd:) name:SCAN_DID_END object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(needDispalyCleaningPage) name:NEED_DISPLAY_BIG_VIEW_CLEANING object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(showFullDiskPrivacySettingPage) name:START_TO_SHOW_FULL_DISK_PRIVACY_SETTING object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(backAction) name:LM_FILE_MOVE_DID_START_NOTIFICATION object:nil];
     [self.removeButton setTitle:LMLocalizedSelfBundleString(@"立即清理", nil)];
     [self.doneButton setTitle:LMLocalizedSelfBundleString(@"完成", nil)];
     self.introText.stringValue = LMLocalizedSelfBundleString(@"电脑空间不足？可以试试以下小工具哦~", nil);
