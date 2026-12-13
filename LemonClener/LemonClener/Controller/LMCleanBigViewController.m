@@ -37,18 +37,11 @@
 #import <Masonry/Masonry.h>
 #import <QMCoreFunction/LanguageHelper.h>
 #import <QMUICommon/LMAppThemeHelper.h>
-#import "LMFileMoveIntroduceVC.h"
-#import "LMFileMoveWnController.h"
 #import "LemonVCModel.h"
-#import <LemonFileMove/LMFileMoveDefines.h>
-#import <LemonFileMove/LMFileMoveFeatureDefines.h>
 
-#define Lemon_KB_To_GB 1000000000.0
 #define kItemIdDownloadSubItemID @"1007"
 
-static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveIntroduceVCDidAppear";
-
-@interface LMCleanBigViewController ()<NSOutlineViewDelegate, NSOutlineViewDataSource, NSTableViewDelegate, NSTableViewDataSource, QMCleanManagerDelegate, CAAnimationDelegate, LMFileMoveIntroduceVCDelegate, QMWindowDelegate>
+@interface LMCleanBigViewController ()<NSOutlineViewDelegate, NSOutlineViewDataSource, NSTableViewDelegate, NSTableViewDataSource, QMCleanManagerDelegate, CAAnimationDelegate, QMWindowDelegate>
 {
     BOOL isDidAppear;
     NSArray * m_categoryArray;
@@ -97,10 +90,6 @@ static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveInt
 @property (weak) IBOutlet LMRectangleButton *doneButton;
 @property (weak) IBOutlet NSView *seprateLineView;
 @property (nonatomic, assign) BOOL isShowBigScanView;
-@property (nonatomic, strong) NSImageView *fileMoveIcon;
-@property (nonatomic, strong) NSTextField *fileMoveLabel;
-@property (nonatomic, strong) NSButton *fileMoveButton;
-@property (nonatomic, strong) NSArray *fileMoveArr;
 
 @end
 
@@ -216,77 +205,6 @@ static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveInt
     _tableView.backgroundColor = [LMAppThemeHelper getMainBgColor];
     
     [self setLabelFont];
-    
-    // 图标
-    NSImageView *fileMoveIcon = [[NSImageView alloc] init];
-    [fileMoveIcon setImage:[NSImage imageNamed:@"file_move_icons" withClass:[self class]]];
-    self.fileMoveIcon = fileMoveIcon;
-    [self.scanResultView addSubview:self.fileMoveIcon];
-    [self.fileMoveIcon mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.height.mas_equalTo(20);
-        make.width.mas_equalTo(70);
-        make.bottom.equalTo(self.logoImageView.mas_bottom).offset(-14);
-        make.left.equalTo(self.logoImageView.mas_right).offset(20);
-    }];
-    self.fileMoveIcon.hidden = YES;
-    // 文案
-    NSTextField *fileMoveLabel = [[NSTextField alloc] init];
-    fileMoveLabel.stringValue = @"文件、视频和图片已占999GB空间不敢清理？快试试";
-    fileMoveLabel.wantsLayer = YES;
-    fileMoveLabel.editable = NO;
-    fileMoveLabel.lineBreakMode = NSLineBreakByTruncatingHead;
-    fileMoveLabel.font = [NSFont systemFontOfSize:12];
-    [fileMoveLabel setTextColor:[NSColor colorWithHex:0x989A9E]];
-    fileMoveLabel.backgroundColor = [NSColor clearColor];
-    fileMoveLabel.bordered = NO;
-    self.fileMoveLabel = fileMoveLabel;
-    [self.scanResultView addSubview:self.fileMoveLabel];
-    [self.fileMoveLabel mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.height.mas_equalTo(18);
-        make.centerY.equalTo(self.fileMoveIcon);
-        make.left.equalTo(self.fileMoveIcon.mas_right);
-    }];
-    self.fileMoveLabel.hidden = YES;
-    // 按钮
-    NSButton *fileMoveButton = [[NSButton alloc] init];
-    fileMoveButton.bordered = NO;
-    NSDictionary *dicAtt = @{NSForegroundColorAttributeName: [NSColor colorWithRed:25/255.0 green:131/255.0 blue:247/255.0 alpha:1/1.0]};
-    fileMoveButton.attributedTitle = [[NSAttributedString alloc] initWithString:LMLocalizedSelfBundleString(@"文件搬家", nil) attributes:dicAtt];
-    fileMoveButton.font = [NSFont systemFontOfSize:12];
-    self.fileMoveButton = fileMoveButton;
-    [self.scanResultView addSubview:self.fileMoveButton];
-    [self.fileMoveButton mas_makeConstraints:^(MASConstraintMaker *make) {
-        make.height.mas_equalTo(18);
-        make.centerY.equalTo(self.fileMoveIcon).offset(-2);
-        make.left.equalTo(self.fileMoveLabel.mas_right);
-    }];
-    [self.fileMoveButton setTarget:self];
-    [self.fileMoveButton setAction:@selector(fileMoveBtn)];
-    self.fileMoveButton.hidden = YES;
-    
-}
-
-- (void)fileMoveBtn {
-    if (![[NSUserDefaults standardUserDefaults] boolForKey:kLemonFileMoveIntroduceVCDidAppear]) {
-        LMFileMoveIntroduceVC *introduceVC =  [[LMFileMoveIntroduceVC alloc] init];
-        introduceVC.delegate = self;
-        [self presentViewControllerAsModalWindow:introduceVC];
-        if (introduceVC.view.window) {
-            CGSize windowSize = CGSizeMake(780, 482);
-            CGFloat x = NSMidX(self.view.window.frame) - windowSize.width / 2;
-            CGFloat y = NSMidY(self.view.window.frame) - windowSize.height / 2;
-            [introduceVC.view.window setFrame:CGRectMake(x, y, windowSize.width, windowSize.height) display:YES];
-        }
-        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:kLemonFileMoveIntroduceVCDidAppear];
-    } else {
-        [self showFileMoveWindow];
-    }
-}
-
-- (void)showFileMoveWindow {
-    QMBaseWindowController *controller = [self getWindowControllerByClassname:@"LMFileMoveWnController"];
-    [controller showWindow:self];
-    [controller setWindowCenterPositon:[self getCenterPoint]];
 }
 
 -(void)setLabelFont{
@@ -298,27 +216,6 @@ static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveInt
     [self.timeText setFont:[NSFontHelper getLightSystemFont:14]];
     [self.introText setFont:[NSFontHelper getLightSystemFont:14]];
     
-}
-
-#pragma mark -- LMFileMoveIntroduceVCDelegate
-- (QMBaseWindowController *)getWindowControllerByClassname:(NSString *)className{
-    QMBaseWindowController *controller = nil;
-    
-    controller = [[LemonVCModel shareInstance].toolConMap objectForKey:className];
-    if (controller == nil) {
-        controller = [[NSClassFromString(className) alloc] init];
-        if ([controller isKindOfClass:[QMBaseWindowController class]]) {
-            ((QMBaseWindowController*)controller).delegate = self;
-        }
-        [[LemonVCModel shareInstance].toolConMap setValue:controller forKey:className];
-    }
-    return controller;
-}
-
-- (void)fileMoveIntroduceVCDidStart {
-    QMBaseWindowController *controller = [self getWindowControllerByClassname:@"LMFileMoveWnController"];
-    [controller showWindow:self];
-    [controller setWindowCenterPositon:[self getCenterPoint]];
 }
 
 #pragma mark -- 切换界面调用方法刷新页面
@@ -369,9 +266,6 @@ static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveInt
 
 -(void)setViewIsScanningOrCleanning:(BOOL) isScanOrClean{
     if (isScanOrClean) {
-        self.fileMoveIcon.hidden = YES;
-        self.fileMoveButton.hidden = YES;
-        self.fileMoveLabel.hidden = YES;
         [self.scanProgressView setHidden:NO];
         [self.rubbishSelectTitle setStringValue:@""];
         CGFloat progress = [[LMCleanerDataCenter shareInstance] progressValues];
@@ -593,10 +487,6 @@ static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveInt
 
 #pragma mark -- 通知回调
 -(void)startScan{
-    self.fileMoveTotalNum = 0;
-    self.fileMoveIcon.hidden = YES;
-    self.fileMoveButton.hidden = YES;
-    self.fileMoveLabel.hidden = YES;
     //    if (m_categoryArray == nil) {
     m_categoryArray = [[LMCleanerDataCenter shareInstance] getCategoryArray];
     [_outLineView reloadData];
@@ -1109,18 +999,6 @@ static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveInt
     
     if (_currentScanStop)
     {
-        int totalNumGB = self.fileMoveTotalNum/(Lemon_KB_To_GB);
-        if(totalNumGB >= 1) {
-            self.fileMoveIcon.hidden = NO;
-            self.fileMoveButton.hidden = NO;
-            self.fileMoveLabel.hidden = NO;
-            [[NSUserDefaults standardUserDefaults] setDouble:self.fileMoveTotalNum forKey:@"Lemon_KB_To_GB"];
-            if ([LanguageHelper getCurrentSystemLanguageType] == SystemLanguageTypeChinese) {
-                self.fileMoveLabel.stringValue = [NSString stringWithFormat:@"文件、视频和图片已占 %dGB 空间不敢清理 ? 快试试", totalNumGB];
-            } else {
-                self.fileMoveLabel.stringValue = @"Not sure to clean these apps’ media and docs? Try";
-            }
-        }
         _currentScanStop = NO;
         [_scantimer invalidate];
         _scantimer = nil;
@@ -1393,7 +1271,7 @@ static NSString * const kLemonFileMoveIntroduceVCDidAppear = @"kLemonFileMoveInt
     NSLog(@"big scanCategoryDidEnd = %@", [item title]);
 }
 - (void)scanCategoryAllDidEnd:(long long)num {
-    self.fileMoveTotalNum = num;
+    (void)num;
     _currentScanStop = YES;
     NSLog(@"bigscanview  scanCategoryAllDidEnd currentstop yes");
     [_outLineView reloadData];

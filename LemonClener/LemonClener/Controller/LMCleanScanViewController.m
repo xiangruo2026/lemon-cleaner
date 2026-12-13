@@ -33,13 +33,10 @@
 #import <QMUICommon/RatingUtils.h>
 #import <QMUICommon/LemonSuiteUserDefaults.h>
 #import <QMUICommon/FullDiskAccessPermissionViewController.h>
-#import <QMUICommon/QMBaseWindowController.h>
 #import "LemonVCModel.h"
 #import <QMUICommon/QMButton.h>
 #import "LMMaskView.h"
 #import "LMGSView.h"
-#import "LMFileMoveIntroduceVC.h"
-#import <LemonFileMove/LMFileMoveDefines.h>
 #import <QMUICommon/GetFullAccessWndController.h>
 #import <LemonStat/McSystemInfo.h>
 
@@ -87,7 +84,7 @@
 #define kLMFullAccessDisplayAfterInstallation_LastBootTime @"kLMFullAccessDisplayAfterInstallation_LastBootTime"
 #define LemonFullAccessMaxDisplayAfterInstallation 2 // 最多展示2次
 
-@interface LMCleanScanViewController ()<QMCleanManagerDelegate, CategoryProgressViewDelegate, ChooseCategoryDelegate, CAAnimationDelegate, NSOpenSavePanelDelegate, QMWindowDelegate, LMMaskViewDelegete, LMGSViewDelegete, LMFileMoveIntroduceVCDelegate>
+@interface LMCleanScanViewController ()<QMCleanManagerDelegate, CategoryProgressViewDelegate, ChooseCategoryDelegate, CAAnimationDelegate, NSOpenSavePanelDelegate, QMWindowDelegate, LMMaskViewDelegete, LMGSViewDelegete>
 {
     BOOL isDidAppear;
     UInt64 _totalSize;
@@ -1766,27 +1763,6 @@
     }
 }
 
-#pragma mark -- LMFileMoveIntroduceVCDelegate
-- (QMBaseWindowController *)getWindowControllerByClassname:(NSString *)className{
-    QMBaseWindowController *controller = nil;
-    
-    controller = [[LemonVCModel shareInstance].toolConMap objectForKey:className];
-    if (controller == nil) {
-        controller = [[NSClassFromString(className) alloc] init];
-        if ([controller isKindOfClass:[QMBaseWindowController class]]) {
-            ((QMBaseWindowController*)controller).delegate = self;
-        }
-        [[LemonVCModel shareInstance].toolConMap setValue:controller forKey:className];
-    }
-    return controller;
-}
-
-- (void)fileMoveIntroduceVCDidStart {
-    QMBaseWindowController *controller = [self getWindowControllerByClassname:@"LMFileMoveWnController"];
-    [controller showWindow:self];
-    [controller setWindowCenterPositon:[self getCenterPoint]];
-}
-
 - (IBAction)startScan:(id)sender {
     if ([self shouldShowFullDiskPrivacySettingPage]) {
         NSInteger count = [[NSUserDefaults standardUserDefaults] integerForKey:kLMFullAccessDisplayAfterInstallation_Count];
@@ -2278,8 +2254,8 @@
 }
 
 - (void)scanCategoryAllDidEnd:(long long)num {
+    (void)num;
     NSLog(@"small all did end");
-    self.fileMoveTotalNum = num;
     [[LMCleanerDataCenter shareInstance] setIsScanning:NO];
     [[NSNotificationCenter defaultCenter] postNotificationName:SCAN_DID_END object:nil];
     _scanTime = [[NSDate date] timeIntervalSince1970] - _startTimeInterval;

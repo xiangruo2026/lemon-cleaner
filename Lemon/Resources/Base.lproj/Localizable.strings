@@ -6,10 +6,6 @@
   Copyright © 2019 Tencent. All rights reserved.
 */
 "LEMON_LANGUAGE" = "EN";
-"LMToolViewController_showNotSupportToast_alert_1" = "Yes";
-"LMToolViewController_showNotSupportToast_alert_2" = "Cancel";
-"LMToolViewController_showNotSupportToast_alert_3" = "Similar photos";
-"LMToolViewController_showNotSupportToast_alert_4" = "Tencent Lemon Cleaner does not support Mac OSX 10.10 or below.";
 "PreferenceViewController_setupViews_1553049563_1" = "Detect linked files when uninstalling an application";
 "PreferenceViewController_setupViews_1553049563_2" = "Please add menu bar icon to make it work. If enabled, you will be prompted to clean leftovers when dragging an application to the trash to uninstall.";
 "PreferenceViewController_setupViews_1553049563_3" = "When click close icon";

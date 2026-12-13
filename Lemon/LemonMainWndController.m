@@ -179,9 +179,7 @@
         }else if([flag isEqualToString:OPEN_BIG_CLEAN_VIEW]){
             NSString *cleanViewType = userInfo[BIG_CLEAN_VIEW_TYPE];
             if ([cleanViewType isEqualToString:CLEAN_VIEW_TYPE_RESULT] || [cleanViewType isEqualToString:CLEAN_VIEW_TYPE_SCANNING]) {
-                self.bigCleanViewController.fileMoveTotalNum = self.mainViewController.scanViewContoller.fileMoveTotalNum;
                 [self.bigCleanViewController showScanBigView];
-                self.mainViewController.scanViewContoller.fileMoveTotalNum = 0;
             }else if ([cleanViewType isEqualToString:CLEAN_VIEW_TYPE_NORESULT]){
                 NSUInteger cleanFileNums = [userInfo[BIG_CLEAN_VIEW_FILE_NUMS] unsignedIntegerValue];
                 NSUInteger cleanTime = [userInfo[BIG_CLEAN_VIEW_TIME] unsignedIntegerValue];

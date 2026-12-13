@@ -61,9 +61,6 @@ const int LMToolCellTopSpace = 10;
     if ([self.className isEqualToString:MORE_FUNCTION]) {
         return;
     }
-    if ([self.className isEqualToString:LEMON_LAB]) {
-        return;
-    }
     _enterTime = [[NSDate date] timeIntervalSince1970];
     [self performSelector:@selector(startAnimate) withObject:nil afterDelay:kAnimateDelay];
 }

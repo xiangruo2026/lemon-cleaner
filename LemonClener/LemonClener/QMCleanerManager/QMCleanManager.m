@@ -33,9 +33,6 @@
     NSInteger _errLoopCount;
 }
 
-@property (nonatomic, strong) NSArray *fileMoveArr;
-@property (nonatomic, assign) long long fileMoveTotalNum;
-
 @end
 
 @implementation QMCleanManager
@@ -54,10 +51,6 @@
         m_scanResultDict = [[NSMutableDictionary alloc] init];
         m_curScanCategoryArray = [[NSMutableArray alloc] init];
         [self parseCleanXMLItem];
-        self.fileMoveArr = @[@"200013",@"200014",@"200015",@"200017"
-                             ,@"200024",@"200025",@"200026"
-                             ,@"200034",@"200035",@"200036",@"200037"];
-        self.fileMoveTotalNum = 0;
     }
     return self;
 }
@@ -355,15 +348,6 @@
             [strongSelf->m_delegate scanSubCategoryDidEnd:subItem];
             [strongSelf->m_bigDelegate scanSubCategoryDidEnd:subItem];
             
-            if (subItem.m_actionItemArray != nil && subItem.m_actionItemArray.count != 0) {
-                for (QMActionItem *object in subItem.m_actionItemArray) {
-                    if ([self.fileMoveArr containsObject:object.actionID]) {
-                        NSUInteger selectedSize = [object resultFileSize];
-                        NSLog(@"big = %@", [NSString stringFromDiskSize:selectedSize]);
-                        self.fileMoveTotalNum = self.fileMoveTotalNum + selectedSize;
-                    }
-                }
-            }
         }
         else
         {
@@ -375,9 +359,8 @@
             [strongSelf->m_curCategoryItem sortResultItem];
             if ([strongSelf->m_curScanCategoryArray count] == 0 || strongSelf->m_StopScan){
                 NSLog(@"通知程序 扫描结束");
-                [strongSelf->m_delegate scanCategoryAllDidEnd:self.fileMoveTotalNum];
-                [strongSelf->m_bigDelegate scanCategoryAllDidEnd:self.fileMoveTotalNum];
-                self.fileMoveTotalNum = 0;
+                [strongSelf->m_delegate scanCategoryAllDidEnd:0];
+                [strongSelf->m_bigDelegate scanCategoryAllDidEnd:0];
             }
         }
     });

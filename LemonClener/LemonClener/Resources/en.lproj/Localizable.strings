@@ -104,13 +104,3 @@
 "当前无网络" = "NO network";
 
 
-// 5.1.0版本
-"去使用" = "Start";
-"Hey, 柠檬用户" = "Hey, dear users";
-"针对扫描出来很多文件不敢清理的情况\n我们推出了文件搬家功能" = "We have launched \"File Moving\" to help you\nclean up the files you are not sure to clean.";
-
-"例如聊天过程接收的视频、图片、文档等内容，一键整理转移到外设、云盘等，帮助你更好的释放磁盘空间。" = "Videos, pictures, documents and other content of IM tools, we help you organize and move them to external storage or cloud disks with just one click in order to free up your spaces.";
-
-
-"文件、视频和图片已占 %dGB 空间不敢清理 ? 快试试" = "Not sure to clean these apps’ media and docs? Try";
-"文件搬家" = "File Moving";

@@ -28,14 +28,9 @@ target 'Lemon' do
   available_pods
   pod 'QMAppLoginItemManage',:path => './localPod/QMAppLoginItemManage'
   pod 'LemonSpaceAnalyse',:path => './localPod/LemonSpaceAnalyse'
-  pod 'LemonSpaceAnalyse',:path => './localPod/LemonSpaceAnalyse'
-  pod 'LemonBigOldFile',:path => './localPod/LemonBigOldFile'
-  pod 'LemonPhotoClean',:path => './localPod/LemonPhotoClean'
-  pod 'LemonDuplicateFile',:path => './localPod/LemonDuplicateFile'
   pod 'LemonPrivacyClean',:path => './localPod/LemonPrivacyClean'
   pod 'LemonUninstaller',:path => './localPod/LemonUninstaller'
   pod 'LemonLoginItemManager',:path => './localPod/LemonLoginItemManager'
-  pod 'LemonFileMove',:path => './localPod/LemonFileMove'
 end
 
 target 'LemonMonitor' do
@@ -47,7 +42,6 @@ target 'LemonMonitor' do
     pod 'LemonUninstaller',:path => './localPod/LemonUninstaller'
     pod 'LemonHardware',:path => './localPod/LemonHardware'
     pod 'LemonNetSpeed',:path => './localPod/LemonNetSpeed'
-    pod 'LemonFileMove',:path => './localPod/LemonFileMove'
 end
 
 target 'LemonDaemon' do
@@ -59,7 +53,6 @@ target 'LemonClener' do
     use_frameworks!
     inherit! :search_paths
     project 'LemonClener/LemonClener.xcodeproj'
-    pod 'LemonFileMove',:path => './localPod/LemonFileMove'
     available_pods
 end
 

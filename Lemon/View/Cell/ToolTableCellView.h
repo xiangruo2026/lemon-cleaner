@@ -10,7 +10,6 @@
 #import <LemonClener/ToolModel.h>
 
 #define MORE_FUNCTION @"lemon_community"
-#define LEMON_LAB @"lemon_lab"
 
 extern const int LMToolWidth;
 extern const int LMToolHeight;

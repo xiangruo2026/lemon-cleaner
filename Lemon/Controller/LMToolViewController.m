@@ -14,8 +14,6 @@
 #import <objc/runtime.h>
 #import <objc/message.h>
 #import <QMCoreFunction/NSColor+Extension.h>
-//#import <LemonBigOldFile/McBigFileWndController.h>
-#import <LemonDuplicateFile/LMDuplicateWindowController.h>
 #import <QMCoreFunction/NSColor+Extension.h>
 #import <QMUICommon/QMBaseWindowController.h>
 #import <LemonClener/CleanerCantant.h>
@@ -306,20 +304,9 @@
     
     __weak LMToolViewController *weakSelf = self;
     [view setCellWithToolModel:toolModel toolBlock:^(NSString *className) {
-        if (@available(macOS 10.11 ,*)) {
-        } else {
-            if ([className isEqualToString:@"LMPhotoCleanerWndController"]) {
-                [weakSelf showNotSupportToast];
-                return ;
-            }
-        }
         if ([className isEqualToString:MORE_FUNCTION] || className == nil) {
             [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:QMFeedbackURL]];
             return;
-        } else if ([className isEqualToString:LEMON_LAB] || className == nil) {
-            
-            [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:@"https://lemon.qq.com/lab/"]];
-                    return;
         } else {
             NSString *language = [LanguageHelper getCurrentUserLanguage];
             if(language != nil){
@@ -341,7 +328,7 @@
 }
 
 -(BOOL)isNeedCheckFullDiskAccessWithClassName: (NSString *)className{
-    NSArray *classNames = @[@"McSpaceAnalyseWndController",@"McBigFileWndController",@"LMDuplicateWindowController",@"LMPhotoCleanerWndController",@"McUninstallWindowController",@"LMLoginItemManageWindowController"];
+    NSArray *classNames = @[@"McSpaceAnalyseWndController",@"McUninstallWindowController",@"LMLoginItemManageWindowController"];
     for (NSString* temp in classNames) {
         if([className isEqualToString:temp]){
             return YES;
@@ -370,20 +357,6 @@
 -(void)windowWillDismiss:(NSString *)clsName{
 //    NSLog(@"class name is %@", clsName);
     [[LemonVCModel shareInstance].toolConMap setValue:nil forKey:clsName];
-}
-
-- (void)showNotSupportToast{
-    
-    NSAlert *alert = [[NSAlert alloc] init];
-    alert.alertStyle = NSAlertStyleWarning;
-    [alert addButtonWithTitle:NSLocalizedString(@"确定", nil)];
-    [alert addButtonWithTitle:NSLocalizedString(@"取消", nil)];
-    alert.messageText = NSLocalizedString(@"相似照片清理", nil);
-    alert.informativeText = NSLocalizedString(@"暂不支持Mac OS 10.10及以下的版本哟！", nil);
-    [alert beginSheetModalForWindow:[NSApplication sharedApplication].keyWindow completionHandler:^(NSModalResponse returnCode) {
-    
-    }];
-  
 }
 
 @end

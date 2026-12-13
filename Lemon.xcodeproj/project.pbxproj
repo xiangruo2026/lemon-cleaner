@@ -77,96 +77,6 @@
 		5CA3564A21DF4A4900BCD89D /* protectmachine13.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D021DF4A4800BCD89D /* protectmachine13.png */; };
 		5CA3564B21DF4A4900BCD89D /* protectmachine07.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D121DF4A4800BCD89D /* protectmachine07.png */; };
 		5CA3564C21DF4A4900BCD89D /* protectmachine10@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D221DF4A4800BCD89D /* protectmachine10@2x.png */; };
-		5CA3564D21DF4A4900BCD89D /* samephoto04@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D421DF4A4800BCD89D /* samephoto04@2x.png */; };
-		5CA3564E21DF4A4900BCD89D /* samephoto08@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D521DF4A4800BCD89D /* samephoto08@2x.png */; };
-		5CA3564F21DF4A4900BCD89D /* samephoto14@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D621DF4A4800BCD89D /* samephoto14@2x.png */; };
-		5CA3565021DF4A4900BCD89D /* samephoto06@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D721DF4A4800BCD89D /* samephoto06@2x.png */; };
-		5CA3565121DF4A4900BCD89D /* samephoto05.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D821DF4A4800BCD89D /* samephoto05.png */; };
-		5CA3565221DF4A4900BCD89D /* samephoto11.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355D921DF4A4800BCD89D /* samephoto11.png */; };
-		5CA3565321DF4A4900BCD89D /* samephoto10.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355DA21DF4A4800BCD89D /* samephoto10.png */; };
-		5CA3565421DF4A4900BCD89D /* samephoto04.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355DB21DF4A4800BCD89D /* samephoto04.png */; };
-		5CA3565521DF4A4900BCD89D /* samephoto12.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355DC21DF4A4800BCD89D /* samephoto12.png */; };
-		5CA3565621DF4A4900BCD89D /* samephoto06.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355DD21DF4A4800BCD89D /* samephoto06.png */; };
-		5CA3565721DF4A4900BCD89D /* samephoto02@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355DE21DF4A4800BCD89D /* samephoto02@2x.png */; };
-		5CA3565821DF4A4900BCD89D /* samephoto10@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355DF21DF4A4800BCD89D /* samephoto10@2x.png */; };
-		5CA3565921DF4A4900BCD89D /* samephoto07.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E021DF4A4800BCD89D /* samephoto07.png */; };
-		5CA3565A21DF4A4900BCD89D /* samephoto13.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E121DF4A4800BCD89D /* samephoto13.png */; };
-		5CA3565B21DF4A4900BCD89D /* samephoto12@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E221DF4A4800BCD89D /* samephoto12@2x.png */; };
-		5CA3565C21DF4A4900BCD89D /* samephoto03.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E321DF4A4800BCD89D /* samephoto03.png */; };
-		5CA3565D21DF4A4900BCD89D /* samephoto00@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E421DF4A4800BCD89D /* samephoto00@2x.png */; };
-		5CA3565E21DF4A4900BCD89D /* samephoto02.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E521DF4A4800BCD89D /* samephoto02.png */; };
-		5CA3565F21DF4A4900BCD89D /* samephoto00.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E621DF4A4800BCD89D /* samephoto00.png */; };
-		5CA3566021DF4A4900BCD89D /* samephoto14.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E721DF4A4800BCD89D /* samephoto14.png */; };
-		5CA3566121DF4A4900BCD89D /* samephoto01.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E821DF4A4800BCD89D /* samephoto01.png */; };
-		5CA3566221DF4A4900BCD89D /* samephoto05@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355E921DF4A4800BCD89D /* samephoto05@2x.png */; };
-		5CA3566321DF4A4900BCD89D /* samephoto09@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355EA21DF4A4800BCD89D /* samephoto09@2x.png */; };
-		5CA3566421DF4A4900BCD89D /* samephoto07@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355EB21DF4A4800BCD89D /* samephoto07@2x.png */; };
-		5CA3566521DF4A4900BCD89D /* samephoto09.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355EC21DF4A4800BCD89D /* samephoto09.png */; };
-		5CA3566621DF4A4900BCD89D /* samephoto08.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355ED21DF4A4800BCD89D /* samephoto08.png */; };
-		5CA3566721DF4A4900BCD89D /* samephoto03@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355EE21DF4A4800BCD89D /* samephoto03@2x.png */; };
-		5CA3566821DF4A4900BCD89D /* samephoto11@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355EF21DF4A4900BCD89D /* samephoto11@2x.png */; };
-		5CA3566921DF4A4900BCD89D /* samephoto13@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F021DF4A4900BCD89D /* samephoto13@2x.png */; };
-		5CA3566A21DF4A4900BCD89D /* samephoto01@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F121DF4A4900BCD89D /* samephoto01@2x.png */; };
-		5CA3566B21DF4A4900BCD89D /* duplidatefile02.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F321DF4A4900BCD89D /* duplidatefile02.png */; };
-		5CA3566C21DF4A4900BCD89D /* duplidatefile10@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F421DF4A4900BCD89D /* duplidatefile10@2x.png */; };
-		5CA3566D21DF4A4900BCD89D /* duplidatefile02@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F521DF4A4900BCD89D /* duplidatefile02@2x.png */; };
-		5CA3566E21DF4A4900BCD89D /* duplidatefile03.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F621DF4A4900BCD89D /* duplidatefile03.png */; };
-		5CA3566F21DF4A4900BCD89D /* duplidatefile01.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F721DF4A4900BCD89D /* duplidatefile01.png */; };
-		5CA3567021DF4A4900BCD89D /* duplidatefile14.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F821DF4A4900BCD89D /* duplidatefile14.png */; };
-		5CA3567121DF4A4900BCD89D /* duplidatefile00.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355F921DF4A4900BCD89D /* duplidatefile00.png */; };
-		5CA3567221DF4A4900BCD89D /* duplidatefile04.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355FA21DF4A4900BCD89D /* duplidatefile04.png */; };
-		5CA3567321DF4A4900BCD89D /* duplidatefile10.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355FB21DF4A4900BCD89D /* duplidatefile10.png */; };
-		5CA3567421DF4A4900BCD89D /* duplidatefile11.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355FC21DF4A4900BCD89D /* duplidatefile11.png */; };
-		5CA3567521DF4A4900BCD89D /* duplidatefile05.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355FD21DF4A4900BCD89D /* duplidatefile05.png */; };
-		5CA3567621DF4A4900BCD89D /* duplidatefile13.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355FE21DF4A4900BCD89D /* duplidatefile13.png */; };
-		5CA3567721DF4A4900BCD89D /* duplidatefile07.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA355FF21DF4A4900BCD89D /* duplidatefile07.png */; };
-		5CA3567821DF4A4900BCD89D /* duplidatefile00@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560021DF4A4900BCD89D /* duplidatefile00@2x.png */; };
-		5CA3567921DF4A4900BCD89D /* duplidatefile12@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560121DF4A4900BCD89D /* duplidatefile12@2x.png */; };
-		5CA3567A21DF4A4900BCD89D /* duplidatefile06.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560221DF4A4900BCD89D /* duplidatefile06.png */; };
-		5CA3567B21DF4A4900BCD89D /* duplidatefile12.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560321DF4A4900BCD89D /* duplidatefile12.png */; };
-		5CA3567C21DF4A4900BCD89D /* duplidatefile08@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560421DF4A4900BCD89D /* duplidatefile08@2x.png */; };
-		5CA3567D21DF4A4900BCD89D /* duplidatefile04@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560521DF4A4900BCD89D /* duplidatefile04@2x.png */; };
-		5CA3567E21DF4A4900BCD89D /* duplidatefile06@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560621DF4A4900BCD89D /* duplidatefile06@2x.png */; };
-		5CA3567F21DF4A4900BCD89D /* duplidatefile14@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560721DF4A4900BCD89D /* duplidatefile14@2x.png */; };
-		5CA3568021DF4A4900BCD89D /* duplidatefile11@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560821DF4A4900BCD89D /* duplidatefile11@2x.png */; };
-		5CA3568121DF4A4900BCD89D /* duplidatefile03@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560921DF4A4900BCD89D /* duplidatefile03@2x.png */; };
-		5CA3568221DF4A4900BCD89D /* duplidatefile01@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560A21DF4A4900BCD89D /* duplidatefile01@2x.png */; };
-		5CA3568321DF4A4900BCD89D /* duplidatefile13@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560B21DF4A4900BCD89D /* duplidatefile13@2x.png */; };
-		5CA3568421DF4A4900BCD89D /* duplidatefile09@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560C21DF4A4900BCD89D /* duplidatefile09@2x.png */; };
-		5CA3568521DF4A4900BCD89D /* duplidatefile05@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560D21DF4A4900BCD89D /* duplidatefile05@2x.png */; };
-		5CA3568621DF4A4900BCD89D /* duplidatefile08.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560E21DF4A4900BCD89D /* duplidatefile08.png */; };
-		5CA3568721DF4A4900BCD89D /* duplidatefile09.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3560F21DF4A4900BCD89D /* duplidatefile09.png */; };
-		5CA3568821DF4A4900BCD89D /* duplidatefile07@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3561021DF4A4900BCD89D /* duplidatefile07@2x.png */; };
-		5CA3574521DF511100BCD89D /* bigfile04@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570821DF511100BCD89D /* bigfile04@2x.png */; };
-		5CA3574621DF511100BCD89D /* bigfile02.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570921DF511100BCD89D /* bigfile02.png */; };
-		5CA3574721DF511100BCD89D /* bigfile08@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570A21DF511100BCD89D /* bigfile08@2x.png */; };
-		5CA3574821DF511100BCD89D /* bigfile03.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570B21DF511100BCD89D /* bigfile03.png */; };
-		5CA3574921DF511100BCD89D /* bigfile01.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570C21DF511100BCD89D /* bigfile01.png */; };
-		5CA3574A21DF511100BCD89D /* bigfile00.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570D21DF511100BCD89D /* bigfile00.png */; };
-		5CA3574B21DF511100BCD89D /* bigfile14.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570E21DF511100BCD89D /* bigfile14.png */; };
-		5CA3574C21DF511100BCD89D /* bigfile10.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3570F21DF511100BCD89D /* bigfile10.png */; };
-		5CA3574D21DF511100BCD89D /* bigfile04.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571021DF511100BCD89D /* bigfile04.png */; };
-		5CA3574E21DF511100BCD89D /* bigfile05.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571121DF511100BCD89D /* bigfile05.png */; };
-		5CA3574F21DF511100BCD89D /* bigfile11.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571221DF511100BCD89D /* bigfile11.png */; };
-		5CA3575021DF511100BCD89D /* bigfile14@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571321DF511100BCD89D /* bigfile14@2x.png */; };
-		5CA3575121DF511100BCD89D /* bigfile07.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571421DF511100BCD89D /* bigfile07.png */; };
-		5CA3575221DF511100BCD89D /* bigfile13.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571521DF511100BCD89D /* bigfile13.png */; };
-		5CA3575321DF511100BCD89D /* bigfile06@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571621DF511100BCD89D /* bigfile06@2x.png */; };
-		5CA3575421DF511100BCD89D /* bigfile12.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571721DF511100BCD89D /* bigfile12.png */; };
-		5CA3575521DF511100BCD89D /* bigfile06.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571821DF511100BCD89D /* bigfile06.png */; };
-		5CA3575621DF511100BCD89D /* bigfile02@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571921DF511100BCD89D /* bigfile02@2x.png */; };
-		5CA3575721DF511100BCD89D /* bigfile10@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571A21DF511100BCD89D /* bigfile10@2x.png */; };
-		5CA3575821DF511100BCD89D /* bigfile12@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571B21DF511100BCD89D /* bigfile12@2x.png */; };
-		5CA3575921DF511100BCD89D /* bigfile00@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571C21DF511100BCD89D /* bigfile00@2x.png */; };
-		5CA3575A21DF511100BCD89D /* bigfile05@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571D21DF511100BCD89D /* bigfile05@2x.png */; };
-		5CA3575B21DF511100BCD89D /* bigfile09@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571E21DF511100BCD89D /* bigfile09@2x.png */; };
-		5CA3575C21DF511100BCD89D /* bigfile07@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3571F21DF511100BCD89D /* bigfile07@2x.png */; };
-		5CA3575D21DF511100BCD89D /* bigfile03@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572021DF511100BCD89D /* bigfile03@2x.png */; };
-		5CA3575E21DF511100BCD89D /* bigfile11@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572121DF511100BCD89D /* bigfile11@2x.png */; };
-		5CA3575F21DF511100BCD89D /* bigfile08.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572221DF511100BCD89D /* bigfile08.png */; };
-		5CA3576021DF511100BCD89D /* bigfile09.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572321DF511100BCD89D /* bigfile09.png */; };
-		5CA3576121DF511100BCD89D /* bigfile13@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572421DF511100BCD89D /* bigfile13@2x.png */; };
-		5CA3576221DF511100BCD89D /* bigfile01@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572521DF511100BCD89D /* bigfile01@2x.png */; };
 		5CA3576321DF511100BCD89D /* uninstallapp03.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572721DF511100BCD89D /* uninstallapp03.png */; };
 		5CA3576421DF511100BCD89D /* uninstallapp02.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572821DF511100BCD89D /* uninstallapp02.png */; };
 		5CA3576521DF511100BCD89D /* uninstallapp02@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 5CA3572921DF511100BCD89D /* uninstallapp02@2x.png */; };
@@ -241,8 +151,6 @@
 		BC7FBE402268195600D025CF /* LMSplashMainAppViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BC7FBE3F2268195600D025CF /* LMSplashMainAppViewController.m */; };
 		BCD2CBF121806BEA005C2990 /* register_bg@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = BCD2CBF021806BE9005C2990 /* register_bg@2x.png */; };
 		BCD2CBF321806BF8005C2990 /* register_bg@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = BCD2CBF221806BF8005C2990 /* register_bg@3x.png */; };
-		D462673221DDD07D005BC358 /* LMPhotoViewItem.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2F86C2232140BF8B00B8C0A9 /* LMPhotoViewItem.xib */; };
-		D462675021DDD07D005BC358 /* PhotoCollectionViewHeader.xib in Resources */ = {isa = PBXBuildFile; fileRef = 2F86C2252140BFBB00B8C0A9 /* PhotoCollectionViewHeader.xib */; };
 		D462677921DDD0E0005BC358 /* Lemonas-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D462677821DDD0E0005BC358 /* Lemonas-Info.plist */; };
 		D46267D021DDEEA4005BC358 /* LemonDaemon in Copy Files */ = {isa = PBXBuildFile; fileRef = D46267A921DDED73005BC358 /* LemonDaemon */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		D470B28E22410FC100793F4A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D4D4F5E320F5C3BC0048F108 /* Assets.xcassets */; };
@@ -502,8 +410,6 @@
 		2F68DE3E2189A03A0071E0F0 /* copyLemonToApplication.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = copyLemonToApplication.sh; sourceTree = "<group>"; };
 		2F7D4C2221915BAB008D59E0 /* createRemoveFlagFile.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = createRemoveFlagFile.sh; sourceTree = "<group>"; };
 		2F7D4C902192EFCB008D59E0 /* renameApp.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = renameApp.sh; sourceTree = "<group>"; };
-		2F86C2232140BF8B00B8C0A9 /* LMPhotoViewItem.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = LMPhotoViewItem.xib; path = Tools/LemonPhotoCleaner/LemonPhotoCleaner/Controller/LMPhotoViewItem.xib; sourceTree = SOURCE_ROOT; };
-		2F86C2252140BFBB00B8C0A9 /* PhotoCollectionViewHeader.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; name = PhotoCollectionViewHeader.xib; path = Tools/LemonPhotoCleaner/LemonPhotoCleaner/Controller/PhotoCollectionViewHeader.xib; sourceTree = SOURCE_ROOT; };
 		2F8855A521BE53D500E659C7 /* LMInstallerHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMInstallerHelper.m; sourceTree = "<group>"; };
 		2F8855A621BE53D600E659C7 /* LMInstallerHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LMInstallerHelper.h; sourceTree = "<group>"; };
 		B7SEC00001000002000SEC01 /* LMCodeSignVerifier.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LMCodeSignVerifier.m; sourceTree = "<group>"; };
@@ -570,96 +476,6 @@
 		5CA355D021DF4A4800BCD89D /* protectmachine13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = protectmachine13.png; sourceTree = "<group>"; };
 		5CA355D121DF4A4800BCD89D /* protectmachine07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = protectmachine07.png; sourceTree = "<group>"; };
 		5CA355D221DF4A4800BCD89D /* protectmachine10@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "protectmachine10@2x.png"; sourceTree = "<group>"; };
-		5CA355D421DF4A4800BCD89D /* samephoto04@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto04@2x.png"; sourceTree = "<group>"; };
-		5CA355D521DF4A4800BCD89D /* samephoto08@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto08@2x.png"; sourceTree = "<group>"; };
-		5CA355D621DF4A4800BCD89D /* samephoto14@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto14@2x.png"; sourceTree = "<group>"; };
-		5CA355D721DF4A4800BCD89D /* samephoto06@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto06@2x.png"; sourceTree = "<group>"; };
-		5CA355D821DF4A4800BCD89D /* samephoto05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto05.png; sourceTree = "<group>"; };
-		5CA355D921DF4A4800BCD89D /* samephoto11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto11.png; sourceTree = "<group>"; };
-		5CA355DA21DF4A4800BCD89D /* samephoto10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto10.png; sourceTree = "<group>"; };
-		5CA355DB21DF4A4800BCD89D /* samephoto04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto04.png; sourceTree = "<group>"; };
-		5CA355DC21DF4A4800BCD89D /* samephoto12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto12.png; sourceTree = "<group>"; };
-		5CA355DD21DF4A4800BCD89D /* samephoto06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto06.png; sourceTree = "<group>"; };
-		5CA355DE21DF4A4800BCD89D /* samephoto02@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto02@2x.png"; sourceTree = "<group>"; };
-		5CA355DF21DF4A4800BCD89D /* samephoto10@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto10@2x.png"; sourceTree = "<group>"; };
-		5CA355E021DF4A4800BCD89D /* samephoto07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto07.png; sourceTree = "<group>"; };
-		5CA355E121DF4A4800BCD89D /* samephoto13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto13.png; sourceTree = "<group>"; };
-		5CA355E221DF4A4800BCD89D /* samephoto12@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto12@2x.png"; sourceTree = "<group>"; };
-		5CA355E321DF4A4800BCD89D /* samephoto03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto03.png; sourceTree = "<group>"; };
-		5CA355E421DF4A4800BCD89D /* samephoto00@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto00@2x.png"; sourceTree = "<group>"; };
-		5CA355E521DF4A4800BCD89D /* samephoto02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto02.png; sourceTree = "<group>"; };
-		5CA355E621DF4A4800BCD89D /* samephoto00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto00.png; sourceTree = "<group>"; };
-		5CA355E721DF4A4800BCD89D /* samephoto14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto14.png; sourceTree = "<group>"; };
-		5CA355E821DF4A4800BCD89D /* samephoto01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto01.png; sourceTree = "<group>"; };
-		5CA355E921DF4A4800BCD89D /* samephoto05@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto05@2x.png"; sourceTree = "<group>"; };
-		5CA355EA21DF4A4800BCD89D /* samephoto09@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto09@2x.png"; sourceTree = "<group>"; };
-		5CA355EB21DF4A4800BCD89D /* samephoto07@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto07@2x.png"; sourceTree = "<group>"; };
-		5CA355EC21DF4A4800BCD89D /* samephoto09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto09.png; sourceTree = "<group>"; };
-		5CA355ED21DF4A4800BCD89D /* samephoto08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = samephoto08.png; sourceTree = "<group>"; };
-		5CA355EE21DF4A4800BCD89D /* samephoto03@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto03@2x.png"; sourceTree = "<group>"; };
-		5CA355EF21DF4A4900BCD89D /* samephoto11@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto11@2x.png"; sourceTree = "<group>"; };
-		5CA355F021DF4A4900BCD89D /* samephoto13@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto13@2x.png"; sourceTree = "<group>"; };
-		5CA355F121DF4A4900BCD89D /* samephoto01@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samephoto01@2x.png"; sourceTree = "<group>"; };
-		5CA355F321DF4A4900BCD89D /* duplidatefile02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile02.png; sourceTree = "<group>"; };
-		5CA355F421DF4A4900BCD89D /* duplidatefile10@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile10@2x.png"; sourceTree = "<group>"; };
-		5CA355F521DF4A4900BCD89D /* duplidatefile02@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile02@2x.png"; sourceTree = "<group>"; };
-		5CA355F621DF4A4900BCD89D /* duplidatefile03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile03.png; sourceTree = "<group>"; };
-		5CA355F721DF4A4900BCD89D /* duplidatefile01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile01.png; sourceTree = "<group>"; };
-		5CA355F821DF4A4900BCD89D /* duplidatefile14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile14.png; sourceTree = "<group>"; };
-		5CA355F921DF4A4900BCD89D /* duplidatefile00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile00.png; sourceTree = "<group>"; };
-		5CA355FA21DF4A4900BCD89D /* duplidatefile04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile04.png; sourceTree = "<group>"; };
-		5CA355FB21DF4A4900BCD89D /* duplidatefile10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile10.png; sourceTree = "<group>"; };
-		5CA355FC21DF4A4900BCD89D /* duplidatefile11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile11.png; sourceTree = "<group>"; };
-		5CA355FD21DF4A4900BCD89D /* duplidatefile05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile05.png; sourceTree = "<group>"; };
-		5CA355FE21DF4A4900BCD89D /* duplidatefile13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile13.png; sourceTree = "<group>"; };
-		5CA355FF21DF4A4900BCD89D /* duplidatefile07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile07.png; sourceTree = "<group>"; };
-		5CA3560021DF4A4900BCD89D /* duplidatefile00@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile00@2x.png"; sourceTree = "<group>"; };
-		5CA3560121DF4A4900BCD89D /* duplidatefile12@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile12@2x.png"; sourceTree = "<group>"; };
-		5CA3560221DF4A4900BCD89D /* duplidatefile06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile06.png; sourceTree = "<group>"; };
-		5CA3560321DF4A4900BCD89D /* duplidatefile12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile12.png; sourceTree = "<group>"; };
-		5CA3560421DF4A4900BCD89D /* duplidatefile08@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile08@2x.png"; sourceTree = "<group>"; };
-		5CA3560521DF4A4900BCD89D /* duplidatefile04@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile04@2x.png"; sourceTree = "<group>"; };
-		5CA3560621DF4A4900BCD89D /* duplidatefile06@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile06@2x.png"; sourceTree = "<group>"; };
-		5CA3560721DF4A4900BCD89D /* duplidatefile14@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile14@2x.png"; sourceTree = "<group>"; };
-		5CA3560821DF4A4900BCD89D /* duplidatefile11@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile11@2x.png"; sourceTree = "<group>"; };
-		5CA3560921DF4A4900BCD89D /* duplidatefile03@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile03@2x.png"; sourceTree = "<group>"; };
-		5CA3560A21DF4A4900BCD89D /* duplidatefile01@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile01@2x.png"; sourceTree = "<group>"; };
-		5CA3560B21DF4A4900BCD89D /* duplidatefile13@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile13@2x.png"; sourceTree = "<group>"; };
-		5CA3560C21DF4A4900BCD89D /* duplidatefile09@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile09@2x.png"; sourceTree = "<group>"; };
-		5CA3560D21DF4A4900BCD89D /* duplidatefile05@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile05@2x.png"; sourceTree = "<group>"; };
-		5CA3560E21DF4A4900BCD89D /* duplidatefile08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile08.png; sourceTree = "<group>"; };
-		5CA3560F21DF4A4900BCD89D /* duplidatefile09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = duplidatefile09.png; sourceTree = "<group>"; };
-		5CA3561021DF4A4900BCD89D /* duplidatefile07@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "duplidatefile07@2x.png"; sourceTree = "<group>"; };
-		5CA3570821DF511100BCD89D /* bigfile04@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile04@2x.png"; sourceTree = "<group>"; };
-		5CA3570921DF511100BCD89D /* bigfile02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile02.png; sourceTree = "<group>"; };
-		5CA3570A21DF511100BCD89D /* bigfile08@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile08@2x.png"; sourceTree = "<group>"; };
-		5CA3570B21DF511100BCD89D /* bigfile03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile03.png; sourceTree = "<group>"; };
-		5CA3570C21DF511100BCD89D /* bigfile01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile01.png; sourceTree = "<group>"; };
-		5CA3570D21DF511100BCD89D /* bigfile00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile00.png; sourceTree = "<group>"; };
-		5CA3570E21DF511100BCD89D /* bigfile14.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile14.png; sourceTree = "<group>"; };
-		5CA3570F21DF511100BCD89D /* bigfile10.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile10.png; sourceTree = "<group>"; };
-		5CA3571021DF511100BCD89D /* bigfile04.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile04.png; sourceTree = "<group>"; };
-		5CA3571121DF511100BCD89D /* bigfile05.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile05.png; sourceTree = "<group>"; };
-		5CA3571221DF511100BCD89D /* bigfile11.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile11.png; sourceTree = "<group>"; };
-		5CA3571321DF511100BCD89D /* bigfile14@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile14@2x.png"; sourceTree = "<group>"; };
-		5CA3571421DF511100BCD89D /* bigfile07.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile07.png; sourceTree = "<group>"; };
-		5CA3571521DF511100BCD89D /* bigfile13.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile13.png; sourceTree = "<group>"; };
-		5CA3571621DF511100BCD89D /* bigfile06@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile06@2x.png"; sourceTree = "<group>"; };
-		5CA3571721DF511100BCD89D /* bigfile12.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile12.png; sourceTree = "<group>"; };
-		5CA3571821DF511100BCD89D /* bigfile06.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile06.png; sourceTree = "<group>"; };
-		5CA3571921DF511100BCD89D /* bigfile02@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile02@2x.png"; sourceTree = "<group>"; };
-		5CA3571A21DF511100BCD89D /* bigfile10@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile10@2x.png"; sourceTree = "<group>"; };
-		5CA3571B21DF511100BCD89D /* bigfile12@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile12@2x.png"; sourceTree = "<group>"; };
-		5CA3571C21DF511100BCD89D /* bigfile00@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile00@2x.png"; sourceTree = "<group>"; };
-		5CA3571D21DF511100BCD89D /* bigfile05@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile05@2x.png"; sourceTree = "<group>"; };
-		5CA3571E21DF511100BCD89D /* bigfile09@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile09@2x.png"; sourceTree = "<group>"; };
-		5CA3571F21DF511100BCD89D /* bigfile07@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile07@2x.png"; sourceTree = "<group>"; };
-		5CA3572021DF511100BCD89D /* bigfile03@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile03@2x.png"; sourceTree = "<group>"; };
-		5CA3572121DF511100BCD89D /* bigfile11@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile11@2x.png"; sourceTree = "<group>"; };
-		5CA3572221DF511100BCD89D /* bigfile08.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile08.png; sourceTree = "<group>"; };
-		5CA3572321DF511100BCD89D /* bigfile09.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bigfile09.png; sourceTree = "<group>"; };
-		5CA3572421DF511100BCD89D /* bigfile13@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile13@2x.png"; sourceTree = "<group>"; };
-		5CA3572521DF511100BCD89D /* bigfile01@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bigfile01@2x.png"; sourceTree = "<group>"; };
 		5CA3572721DF511100BCD89D /* uninstallapp03.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = uninstallapp03.png; sourceTree = "<group>"; };
 		5CA3572821DF511100BCD89D /* uninstallapp02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = uninstallapp02.png; sourceTree = "<group>"; };
 		5CA3572921DF511100BCD89D /* uninstallapp02@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "uninstallapp02@2x.png"; sourceTree = "<group>"; };
@@ -835,7 +651,6 @@
 		F8190F04212454F000454795 /* LMToolViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LMToolViewController.h; sourceTree = "<group>"; };
 		F8190F05212454F000454795 /* LMToolViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LMToolViewController.m; sourceTree = "<group>"; };
 		F8190F06212454F000454795 /* LMToolViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LMToolViewController.xib; sourceTree = "<group>"; };
-		F82325F521089F5D005190A2 /* Pods_LemonBigOldFile.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = Pods_LemonBigOldFile.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F84A0B63227197BF007B7810 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 		F854B1F320F7742F009102CF /* QMDataConst.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = QMDataConst.h; sourceTree = "<group>"; };
 		F85BC5B521256E6E00BD147D /* UIHelper.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UIHelper.h; sourceTree = "<group>"; };
@@ -964,12 +779,9 @@
 			children = (
 				DE097A8D26CE57E100EBFA39 /* space_icon */,
 				795E865724C85D62006A6D30 /* loginitem */,
-				5CA3570721DF511100BCD89D /* bigfile */,
 				5CA3572621DF511100BCD89D /* uninstallapp */,
 				5CA3559521DF4A4800BCD89D /* privacyclean */,
 				5CA355B421DF4A4800BCD89D /* protectmachine */,
-				5CA355D321DF4A4800BCD89D /* samephoto */,
-				5CA355F221DF4A4900BCD89D /* duplidatefile */,
 			);
 			path = toolview;
 			sourceTree = "<group>";
@@ -1046,117 +858,6 @@
 				5CA355D221DF4A4800BCD89D /* protectmachine10@2x.png */,
 			);
 			path = protectmachine;
-			sourceTree = "<group>";
-		};
-		5CA355D321DF4A4800BCD89D /* samephoto */ = {
-			isa = PBXGroup;
-			children = (
-				5CA355D421DF4A4800BCD89D /* samephoto04@2x.png */,
-				5CA355D521DF4A4800BCD89D /* samephoto08@2x.png */,
-				5CA355D621DF4A4800BCD89D /* samephoto14@2x.png */,
-				5CA355D721DF4A4800BCD89D /* samephoto06@2x.png */,
-				5CA355D821DF4A4800BCD89D /* samephoto05.png */,
-				5CA355D921DF4A4800BCD89D /* samephoto11.png */,
-				5CA355DA21DF4A4800BCD89D /* samephoto10.png */,
-				5CA355DB21DF4A4800BCD89D /* samephoto04.png */,
-				5CA355DC21DF4A4800BCD89D /* samephoto12.png */,
-				5CA355DD21DF4A4800BCD89D /* samephoto06.png */,
-				5CA355DE21DF4A4800BCD89D /* samephoto02@2x.png */,
-				5CA355DF21DF4A4800BCD89D /* samephoto10@2x.png */,
-				5CA355E021DF4A4800BCD89D /* samephoto07.png */,
-				5CA355E121DF4A4800BCD89D /* samephoto13.png */,
-				5CA355E221DF4A4800BCD89D /* samephoto12@2x.png */,
-				5CA355E321DF4A4800BCD89D /* samephoto03.png */,
-				5CA355E421DF4A4800BCD89D /* samephoto00@2x.png */,
-				5CA355E521DF4A4800BCD89D /* samephoto02.png */,
-				5CA355E621DF4A4800BCD89D /* samephoto00.png */,
-				5CA355E721DF4A4800BCD89D /* samephoto14.png */,
-				5CA355E821DF4A4800BCD89D /* samephoto01.png */,
-				5CA355E921DF4A4800BCD89D /* samephoto05@2x.png */,
-				5CA355EA21DF4A4800BCD89D /* samephoto09@2x.png */,
-				5CA355EB21DF4A4800BCD89D /* samephoto07@2x.png */,
-				5CA355EC21DF4A4800BCD89D /* samephoto09.png */,
-				5CA355ED21DF4A4800BCD89D /* samephoto08.png */,
-				5CA355EE21DF4A4800BCD89D /* samephoto03@2x.png */,
-				5CA355EF21DF4A4900BCD89D /* samephoto11@2x.png */,
-				5CA355F021DF4A4900BCD89D /* samephoto13@2x.png */,
-				5CA355F121DF4A4900BCD89D /* samephoto01@2x.png */,
-			);
-			path = samephoto;
-			sourceTree = "<group>";
-		};
-		5CA355F221DF4A4900BCD89D /* duplidatefile */ = {
-			isa = PBXGroup;
-			children = (
-				5CA355F921DF4A4900BCD89D /* duplidatefile00.png */,
-				5CA3560021DF4A4900BCD89D /* duplidatefile00@2x.png */,
-				5CA355F721DF4A4900BCD89D /* duplidatefile01.png */,
-				5CA3560A21DF4A4900BCD89D /* duplidatefile01@2x.png */,
-				5CA355F321DF4A4900BCD89D /* duplidatefile02.png */,
-				5CA355F521DF4A4900BCD89D /* duplidatefile02@2x.png */,
-				5CA355F621DF4A4900BCD89D /* duplidatefile03.png */,
-				5CA3560921DF4A4900BCD89D /* duplidatefile03@2x.png */,
-				5CA355FA21DF4A4900BCD89D /* duplidatefile04.png */,
-				5CA3560521DF4A4900BCD89D /* duplidatefile04@2x.png */,
-				5CA355FD21DF4A4900BCD89D /* duplidatefile05.png */,
-				5CA3560D21DF4A4900BCD89D /* duplidatefile05@2x.png */,
-				5CA3560221DF4A4900BCD89D /* duplidatefile06.png */,
-				5CA3560621DF4A4900BCD89D /* duplidatefile06@2x.png */,
-				5CA355FF21DF4A4900BCD89D /* duplidatefile07.png */,
-				5CA3561021DF4A4900BCD89D /* duplidatefile07@2x.png */,
-				5CA3560E21DF4A4900BCD89D /* duplidatefile08.png */,
-				5CA3560421DF4A4900BCD89D /* duplidatefile08@2x.png */,
-				5CA3560F21DF4A4900BCD89D /* duplidatefile09.png */,
-				5CA3560C21DF4A4900BCD89D /* duplidatefile09@2x.png */,
-				5CA355FB21DF4A4900BCD89D /* duplidatefile10.png */,
-				5CA355F421DF4A4900BCD89D /* duplidatefile10@2x.png */,
-				5CA355FC21DF4A4900BCD89D /* duplidatefile11.png */,
-				5CA3560821DF4A4900BCD89D /* duplidatefile11@2x.png */,
-				5CA3560321DF4A4900BCD89D /* duplidatefile12.png */,
-				5CA3560121DF4A4900BCD89D /* duplidatefile12@2x.png */,
-				5CA355FE21DF4A4900BCD89D /* duplidatefile13.png */,
-				5CA3560B21DF4A4900BCD89D /* duplidatefile13@2x.png */,
-				5CA355F821DF4A4900BCD89D /* duplidatefile14.png */,
-				5CA3560721DF4A4900BCD89D /* duplidatefile14@2x.png */,
-			);
-			path = duplidatefile;
-			sourceTree = "<group>";
-		};
-		5CA3570721DF511100BCD89D /* bigfile */ = {
-			isa = PBXGroup;
-			children = (
-				5CA3570821DF511100BCD89D /* bigfile04@2x.png */,
-				5CA3570921DF511100BCD89D /* bigfile02.png */,
-				5CA3570A21DF511100BCD89D /* bigfile08@2x.png */,
-				5CA3570B21DF511100BCD89D /* bigfile03.png */,
-				5CA3570C21DF511100BCD89D /* bigfile01.png */,
-				5CA3570D21DF511100BCD89D /* bigfile00.png */,
-				5CA3570E21DF511100BCD89D /* bigfile14.png */,
-				5CA3570F21DF511100BCD89D /* bigfile10.png */,
-				5CA3571021DF511100BCD89D /* bigfile04.png */,
-				5CA3571121DF511100BCD89D /* bigfile05.png */,
-				5CA3571221DF511100BCD89D /* bigfile11.png */,
-				5CA3571321DF511100BCD89D /* bigfile14@2x.png */,
-				5CA3571421DF511100BCD89D /* bigfile07.png */,
-				5CA3571521DF511100BCD89D /* bigfile13.png */,
-				5CA3571621DF511100BCD89D /* bigfile06@2x.png */,
-				5CA3571721DF511100BCD89D /* bigfile12.png */,
-				5CA3571821DF511100BCD89D /* bigfile06.png */,
-				5CA3571921DF511100BCD89D /* bigfile02@2x.png */,
-				5CA3571A21DF511100BCD89D /* bigfile10@2x.png */,
-				5CA3571B21DF511100BCD89D /* bigfile12@2x.png */,
-				5CA3571C21DF511100BCD89D /* bigfile00@2x.png */,
-				5CA3571D21DF511100BCD89D /* bigfile05@2x.png */,
-				5CA3571E21DF511100BCD89D /* bigfile09@2x.png */,
-				5CA3571F21DF511100BCD89D /* bigfile07@2x.png */,
-				5CA3572021DF511100BCD89D /* bigfile03@2x.png */,
-				5CA3572121DF511100BCD89D /* bigfile11@2x.png */,
-				5CA3572221DF511100BCD89D /* bigfile08.png */,
-				5CA3572321DF511100BCD89D /* bigfile09.png */,
-				5CA3572421DF511100BCD89D /* bigfile13@2x.png */,
-				5CA3572521DF511100BCD89D /* bigfile01@2x.png */,
-			);
-			path = bigfile;
 			sourceTree = "<group>";
 		};
 		5CA3572621DF511100BCD89D /* uninstallapp */ = {
@@ -1422,8 +1123,6 @@
 				F813DF592251FBEB00A9D961 /* ToolConfigAppStore.plist */,
 				F876420621E75DCC00C23611 /* language */,
 				5CA3559421DF4A4800BCD89D /* toolview */,
-				2F86C2252140BFBB00B8C0A9 /* PhotoCollectionViewHeader.xib */,
-				2F86C2232140BF8B00B8C0A9 /* LMPhotoViewItem.xib */,
 				79C99868256507DB002DA88D /* loginItem_template.plist */,
 			);
 			path = Resources;
@@ -1504,7 +1203,6 @@
 				D4B7266B2140C501003B59B5 /* libstdc++.tbd */,
 				D4B726692140C4F3003B59B5 /* SystemConfiguration.framework */,
 				D4B726672140C4E7003B59B5 /* Security.framework */,
-				F82325F521089F5D005190A2 /* Pods_LemonBigOldFile.framework */,
 				E45FC11503A8845CB1971EC3 /* Pods_Lemon.framework */,
 				7B2FF5DCBB4AC9A584F398B9 /* Pods_Lemonas.framework */,
 			);
@@ -1791,7 +1489,6 @@
 				F876427321E75DCD00C23611 /* nl.png in Resources */,
 				5CA3563221DF4A4900BCD89D /* protectmachine05@2x.png in Resources */,
 				DE097AA326CE57E100EBFA39 /* space_icon14@2x.png in Resources */,
-				5CA3576021DF511100BCD89D /* bigfile09.png in Resources */,
 				F87642AB21E75DCD00C23611 /* lt@2x.png in Resources */,
 				5CA3563421DF4A4900BCD89D /* protectmachine13@2x.png in Resources */,
 				F876426E21E75DCD00C23611 /* mk@2x.png in Resources */,
@@ -1800,33 +1497,22 @@
 				F876427121E75DCD00C23611 /* az@2x.png in Resources */,
 				F876429D21E75DCD00C23611 /* sl.png in Resources */,
 				F87642AF21E75DCD00C23611 /* be.png in Resources */,
-				5CA3567121DF4A4900BCD89D /* duplidatefile00.png in Resources */,
 				DE097AA926CE57E100EBFA39 /* space_icon00@2x.png in Resources */,
 				F876427B21E75DCD00C23611 /* ja.png in Resources */,
 				5CA3576621DF511100BCD89D /* uninstallapp00.png in Resources */,
-				5CA3574521DF511100BCD89D /* bigfile04@2x.png in Resources */,
-				5CA3566021DF4A4900BCD89D /* samephoto14.png in Resources */,
 				5CA3562421DF4A4900BCD89D /* privacyclean01.png in Resources */,
 				5CA3561B21DF4A4900BCD89D /* privacyclean07.png in Resources */,
 				F87642B721E75DCD00C23611 /* en@2x.png in Resources */,
 				F8190F08212454F000454795 /* LMToolViewController.xib in Resources */,
 				D470B28E22410FC100793F4A /* Assets.xcassets in Resources */,
-				5CA3567321DF4A4900BCD89D /* duplidatefile10.png in Resources */,
 				795E867024C85DDC006A6D30 /* loginitem14@2x.png in Resources */,
 				F892E2D522D8281000DF3141 /* InfoPlist.strings in Resources */,
-				5CA3565421DF4A4900BCD89D /* samephoto04.png in Resources */,
-				5CA3566521DF4A4900BCD89D /* samephoto09.png in Resources */,
 				5CA3562221DF4A4900BCD89D /* privacyclean06@2x.png in Resources */,
-				5CA3565C21DF4A4900BCD89D /* samephoto03.png in Resources */,
-				5CA3567C21DF4A4900BCD89D /* duplidatefile08@2x.png in Resources */,
-				5CA3568421DF4A4900BCD89D /* duplidatefile09@2x.png in Resources */,
 				F87642AE21E75DCD00C23611 /* ko@2x.png in Resources */,
 				5CA3576721DF511100BCD89D /* uninstallapp14.png in Resources */,
 				5CA3576821DF511100BCD89D /* uninstallapp10@2x.png in Resources */,
 				F8190EF821244FCB00454795 /* LemonMainWndController.xib in Resources */,
-				5CA3567E21DF4A4900BCD89D /* duplidatefile06@2x.png in Resources */,
 				F876427E21E75DCD00C23611 /* sk@2x.png in Resources */,
-				5CA3565621DF4A4900BCD89D /* samephoto06.png in Resources */,
 				F876429421E75DCD00C23611 /* ro.png in Resources */,
 				F876426B21E75DCD00C23611 /* lt.png in Resources */,
 				5CA3563521DF4A4900BCD89D /* protectmachine01@2x.png in Resources */,
@@ -1838,72 +1524,52 @@
 				5CA3564A21DF4A4900BCD89D /* protectmachine13.png in Resources */,
 				5CA3576921DF511100BCD89D /* uninstallapp01.png in Resources */,
 				F876429A21E75DCD00C23611 /* be@2x.png in Resources */,
-				5CA3575621DF511100BCD89D /* bigfile02@2x.png in Resources */,
 				F876429821E75DCD00C23611 /* he.png in Resources */,
 				5CA3577021DF511100BCD89D /* uninstallapp12.png in Resources */,
 				795E867524C85DDC006A6D30 /* loginitem03@2x.png in Resources */,
-				5CA3575821DF511100BCD89D /* bigfile12@2x.png in Resources */,
 				5CA3561F21DF4A4900BCD89D /* privacyclean10.png in Resources */,
-				5CA3565921DF4A4900BCD89D /* samephoto07.png in Resources */,
 				F876429321E75DCD00C23611 /* bg@2x.png in Resources */,
-				5CA3564D21DF4A4900BCD89D /* samephoto04@2x.png in Resources */,
-				5CA3574E21DF511100BCD89D /* bigfile05.png in Resources */,
 				DE097AB726CE57E100EBFA39 /* space_icon01@2x.png in Resources */,
 				F876427721E75DCD00C23611 /* id@2x.png in Resources */,
 				5CA3561121DF4A4900BCD89D /* privacyclean07@2x.png in Resources */,
 				5CA3562A21DF4A4900BCD89D /* privacyclean03.png in Resources */,
-				5CA3567921DF4A4900BCD89D /* duplidatefile12@2x.png in Resources */,
 				5CA3576521DF511100BCD89D /* uninstallapp02@2x.png in Resources */,
 				F876427021E75DCD00C23611 /* nn.png in Resources */,
 				F876428D21E75DCD00C23611 /* hu@2x.png in Resources */,
 				5CA3577421DF511100BCD89D /* uninstallapp04@2x.png in Resources */,
 				F876429921E75DCD00C23611 /* cs@2x.png in Resources */,
 				DE097AAB26CE57E100EBFA39 /* space_icon12@2x.png in Resources */,
-				5CA3568021DF4A4900BCD89D /* duplidatefile11@2x.png in Resources */,
 				F876426F21E75DCD00C23611 /* it@2x.png in Resources */,
 				F87642B421E75DCD00C23611 /* zh@2x.png in Resources */,
 				F876427621E75DCD00C23611 /* pl.png in Resources */,
-				5CA3565021DF4A4900BCD89D /* samephoto06@2x.png in Resources */,
-				5CA3574821DF511100BCD89D /* bigfile03.png in Resources */,
-				5CA3575721DF511100BCD89D /* bigfile10@2x.png in Resources */,
 				5CA3563121DF4A4900BCD89D /* protectmachine08.png in Resources */,
 				5CA3562521DF4A4900BCD89D /* privacyclean14.png in Resources */,
 				5CA3561421DF4A4900BCD89D /* privacyclean01@2x.png in Resources */,
-				5CA3568121DF4A4900BCD89D /* duplidatefile03@2x.png in Resources */,
 				F876429121E75DCD00C23611 /* sl@2x.png in Resources */,
-				5CA3566821DF4A4900BCD89D /* samephoto11@2x.png in Resources */,
-				5CA3574B21DF511100BCD89D /* bigfile14.png in Resources */,
 				F87642A921E75DCD00C23611 /* az.png in Resources */,
 				5CA3562621DF4A4900BCD89D /* privacyclean00.png in Resources */,
 				F876429C21E75DCD00C23611 /* sv@2x.png in Resources */,
 				F87642BB21E75DCD00C23611 /* bg.png in Resources */,
 				DE097A9D26CE57E100EBFA39 /* space_icon08@2x.png in Resources */,
-				5CA3574F21DF511100BCD89D /* bigfile11.png in Resources */,
 				F87642AD21E75DCD00C23611 /* ja@2x.png in Resources */,
-				5CA3565A21DF4A4900BCD89D /* samephoto13.png in Resources */,
 				5CA3561D21DF4A4900BCD89D /* privacyclean12.png in Resources */,
 				5CA3563E21DF4A4900BCD89D /* protectmachine02.png in Resources */,
-				5CA3567F21DF4A4900BCD89D /* duplidatefile14@2x.png in Resources */,
-				5CA3575B21DF511100BCD89D /* bigfile09@2x.png in Resources */,
 				F876429221E75DCD00C23611 /* vi@2x.png in Resources */,
 				F876428121E75DCD00C23611 /* ru.png in Resources */,
 				5CA3577D21DF511100BCD89D /* uninstallapp09.png in Resources */,
 				BC5D8A252177210D005D2220 /* regiser_unable.png in Resources */,
 				F876429621E75DCD00C23611 /* pt.png in Resources */,
 				5CA3577321DF511100BCD89D /* uninstallapp13.png in Resources */,
-				5CA3575F21DF511100BCD89D /* bigfile08.png in Resources */,
 				F876426621E75DCD00C23611 /* de@2x.png in Resources */,
 				F87642A821E75DCD00C23611 /* cs.png in Resources */,
 				F87642A421E75DCD00C23611 /* el@2x.png in Resources */,
 				F87642B921E75DCD00C23611 /* cy@2x.png in Resources */,
 				F876428E21E75DCD00C23611 /* kk@2x.png in Resources */,
 				F87642B821E75DCD00C23611 /* ca@2x.png in Resources */,
-				5CA3567021DF4A4900BCD89D /* duplidatefile14.png in Resources */,
 				5CA3576C21DF511100BCD89D /* uninstallapp12@2x.png in Resources */,
 				5CA3576A21DF511100BCD89D /* uninstallapp05.png in Resources */,
 				DE097AA126CE57E100EBFA39 /* space_icon06@2x.png in Resources */,
 				795E867224C85DDC006A6D30 /* loginitem02@2x.png in Resources */,
-				5CA3576121DF511100BCD89D /* bigfile13@2x.png in Resources */,
 				5CA3562821DF4A4900BCD89D /* privacyclean04@2x.png in Resources */,
 				DE097AB326CE57E100EBFA39 /* space_icon11@2x.png in Resources */,
 				5CA3563A21DF4A4900BCD89D /* protectmachine04@2x.png in Resources */,
@@ -1913,47 +1579,32 @@
 				F876428421E75DCD00C23611 /* da@2x.png in Resources */,
 				DE097AAF26CE57E100EBFA39 /* space_icon05@2x.png in Resources */,
 				795E867424C85DDC006A6D30 /* loginitem13@2x.png in Resources */,
-				5CA3575221DF511100BCD89D /* bigfile13.png in Resources */,
 				F876429F21E75DCD00C23611 /* nl@2x.png in Resources */,
 				5CA3562D21DF4A4900BCD89D /* privacyclean10@2x.png in Resources */,
-				5CA3575C21DF511100BCD89D /* bigfile07@2x.png in Resources */,
 				F876427821E75DCD00C23611 /* el.png in Resources */,
 				F87642B121E75DCD00C23611 /* is@2x.png in Resources */,
-				5CA3575021DF511100BCD89D /* bigfile14@2x.png in Resources */,
 				F87642A521E75DCD00C23611 /* et@2x.png in Resources */,
 				5CA3577621DF511100BCD89D /* uninstallapp14@2x.png in Resources */,
-				5CA3566121DF4A4900BCD89D /* samephoto01.png in Resources */,
 				F876429E21E75DCD00C23611 /* de.png in Resources */,
 				D4B5E0822232624300FDA272 /* MainMenu.xib in Resources */,
 				795E867324C85DDC006A6D30 /* loginitem12@2x.png in Resources */,
-				5CA3568321DF4A4900BCD89D /* duplidatefile13@2x.png in Resources */,
 				5CA3577C21DF511100BCD89D /* uninstallapp05@2x.png in Resources */,
 				F876429021E75DCD00C23611 /* is.png in Resources */,
 				795E867124C85DDC006A6D30 /* loginitem05@2x.png in Resources */,
-				5CA3575521DF511100BCD89D /* bigfile06.png in Resources */,
 				795E867724C85DDC006A6D30 /* loginitem07@2x.png in Resources */,
 				F876428321E75DCD00C23611 /* fi@2x.png in Resources */,
 				F876426721E75DCD00C23611 /* es@2x.png in Resources */,
-				5CA3575A21DF511100BCD89D /* bigfile05@2x.png in Resources */,
 				DE097AB926CE57E100EBFA39 /* space_icon13@2x.png in Resources */,
-				5CA3567D21DF4A4900BCD89D /* duplidatefile04@2x.png in Resources */,
 				F87642B221E75DCD00C23611 /* lv@2x.png in Resources */,
 				5CA3577821DF511100BCD89D /* uninstallapp03@2x.png in Resources */,
-				5CA3568221DF4A4900BCD89D /* duplidatefile01@2x.png in Resources */,
-				5CA3575E21DF511100BCD89D /* bigfile11@2x.png in Resources */,
 				5CA3564B21DF4A4900BCD89D /* protectmachine07.png in Resources */,
-				5CA3566921DF4A4900BCD89D /* samephoto13@2x.png in Resources */,
-				5CA3576221DF511100BCD89D /* bigfile01@2x.png in Resources */,
 				5CA3561621DF4A4900BCD89D /* privacyclean08.png in Resources */,
-				5CA3565121DF4A4900BCD89D /* samephoto05.png in Resources */,
 				5CA3562E21DF4A4900BCD89D /* privacyclean02@2x.png in Resources */,
 				5CA3576321DF511100BCD89D /* uninstallapp03.png in Resources */,
 				F87642A721E75DCD00C23611 /* pt@2x.png in Resources */,
-				5CA3566321DF4A4900BCD89D /* samephoto09@2x.png in Resources */,
 				DE097AAD26CE57E100EBFA39 /* space_icon09@2x.png in Resources */,
 				5CA3562921DF4A4900BCD89D /* privacyclean02.png in Resources */,
 				F876427D21E75DCD00C23611 /* en.png in Resources */,
-				5CA3566621DF4A4900BCD89D /* samephoto08.png in Resources */,
 				5CA3563B21DF4A4900BCD89D /* protectmachine08@2x.png in Resources */,
 				5CA3576B21DF511100BCD89D /* uninstallapp11.png in Resources */,
 				BCD2CBF321806BF8005C2990 /* register_bg@3x.png in Resources */,
@@ -1968,28 +1619,20 @@
 				5CA3578021DF511100BCD89D /* uninstallapp07@2x.png in Resources */,
 				F876426D21E75DCD00C23611 /* vi.png in Resources */,
 				79C99869256507DB002DA88D /* loginItem_template.plist in Resources */,
-				5CA3568721DF4A4900BCD89D /* duplidatefile09.png in Resources */,
-				5CA3566E21DF4A4900BCD89D /* duplidatefile03.png in Resources */,
 				5CA3562321DF4A4900BCD89D /* privacyclean14@2x.png in Resources */,
 				F87642B621E75DCD00C23611 /* hi@2x.png in Resources */,
 				795E867B24C85DDC006A6D30 /* loginitem08@2x.png in Resources */,
 				5CA3561221DF4A4900BCD89D /* privacyclean09@2x.png in Resources */,
 				BC5D8A272177210D005D2220 /* register_enable.png in Resources */,
-				5CA3565221DF4A4900BCD89D /* samephoto11.png in Resources */,
 				F876427521E75DCD00C23611 /* languages.png in Resources */,
 				5CA3562021DF4A4900BCD89D /* privacyclean11.png in Resources */,
 				F876428B21E75DCD00C23611 /* da.png in Resources */,
-				5CA3574721DF511100BCD89D /* bigfile08@2x.png in Resources */,
-				5CA3574A21DF511100BCD89D /* bigfile00.png in Resources */,
-				5CA3575421DF511100BCD89D /* bigfile12.png in Resources */,
 				795E867A24C85DDC006A6D30 /* loginitem10@2x.png in Resources */,
 				5CA3576421DF511100BCD89D /* uninstallapp02.png in Resources */,
-				5CA3566D21DF4A4900BCD89D /* duplidatefile02@2x.png in Resources */,
 				F876428C21E75DCD00C23611 /* hu.png in Resources */,
 				DE097AB126CE57E100EBFA39 /* space_icon07@2x.png in Resources */,
 				795E866E24C85DDC006A6D30 /* loginitem11@2x.png in Resources */,
 				5CA3564421DF4A4900BCD89D /* protectmachine05.png in Resources */,
-				5CA3565E21DF4A4900BCD89D /* samephoto02.png in Resources */,
 				5CA3561721DF4A4900BCD89D /* privacyclean11@2x.png in Resources */,
 				F87642A121E75DCD00C23611 /* it.png in Resources */,
 				5CA3561E21DF4A4900BCD89D /* privacyclean04.png in Resources */,
@@ -2000,44 +1643,26 @@
 				F876429521E75DCD00C23611 /* sk.png in Resources */,
 				5CA3577521DF511100BCD89D /* uninstallapp08@2x.png in Resources */,
 				5CA3576D21DF511100BCD89D /* uninstallapp00@2x.png in Resources */,
-				5CA3567B21DF4A4900BCD89D /* duplidatefile12.png in Resources */,
 				DE097AB526CE57E100EBFA39 /* space_icon03@2x.png in Resources */,
-				5CA3565521DF4A4900BCD89D /* samephoto12.png in Resources */,
-				5CA3567521DF4A4900BCD89D /* duplidatefile05.png in Resources */,
 				5CA3561321DF4A4900BCD89D /* privacyclean05@2x.png in Resources */,
 				5CA3564121DF4A4900BCD89D /* protectmachine00.png in Resources */,
 				5CA3563C21DF4A4900BCD89D /* protectmachine03.png in Resources */,
 				F876426C21E75DCD00C23611 /* tr.png in Resources */,
 				F87642B521E75DCD00C23611 /* mk.png in Resources */,
-				5CA3565B21DF4A4900BCD89D /* samephoto12@2x.png in Resources */,
 				5CA3562121DF4A4900BCD89D /* privacyclean05.png in Resources */,
 				F876428921E75DCD00C23611 /* nb@2x.png in Resources */,
-				5CA3568621DF4A4900BCD89D /* duplidatefile08.png in Resources */,
 				F876426521E75DCD00C23611 /* cy.png in Resources */,
 				5CA3561821DF4A4900BCD89D /* privacyclean09.png in Resources */,
-				5CA3566C21DF4A4900BCD89D /* duplidatefile10@2x.png in Resources */,
-				5CA3567621DF4A4900BCD89D /* duplidatefile13.png in Resources */,
-				5CA3567421DF4A4900BCD89D /* duplidatefile11.png in Resources */,
 				5CA3564621DF4A4900BCD89D /* protectmachine10.png in Resources */,
 				F87642A021E75DCD00C23611 /* kk.png in Resources */,
 				DE097AA726CE57E100EBFA39 /* space_icon02@2x.png in Resources */,
-				5CA3566B21DF4A4900BCD89D /* duplidatefile02.png in Resources */,
-				5CA3567A21DF4A4900BCD89D /* duplidatefile06.png in Resources */,
-				5CA3567221DF4A4900BCD89D /* duplidatefile04.png in Resources */,
-				5CA3567821DF4A4900BCD89D /* duplidatefile00@2x.png in Resources */,
-				5CA3566A21DF4A4900BCD89D /* samephoto01@2x.png in Resources */,
 				795E866D24C85DDC006A6D30 /* loginitem06@2x.png in Resources */,
 				F876429721E75DCD00C23611 /* hr.png in Resources */,
 				F813DF622251FC7D00A9D961 /* Localizable.strings in Resources */,
 				5CA3563F21DF4A4900BCD89D /* protectmachine00@2x.png in Resources */,
 				D462677921DDD0E0005BC358 /* Lemonas-Info.plist in Resources */,
 				F876426821E75DCD00C23611 /* ro@2x.png in Resources */,
-				5CA3574621DF511100BCD89D /* bigfile02.png in Resources */,
-				5CA3574921DF511100BCD89D /* bigfile01.png in Resources */,
-				5CA3575121DF511100BCD89D /* bigfile07.png in Resources */,
-				5CA3574D21DF511100BCD89D /* bigfile04.png in Resources */,
 				795E867924C85DDC006A6D30 /* loginitem01@2x.png in Resources */,
-				5CA3568821DF4A4900BCD89D /* duplidatefile07@2x.png in Resources */,
 				5CA3561A21DF4A4900BCD89D /* privacyclean13.png in Resources */,
 				F876428221E75DCD00C23611 /* th@2x.png in Resources */,
 				F876428F21E75DCD00C23611 /* id.png in Resources */,
@@ -2045,7 +1670,6 @@
 				5CA3576F21DF511100BCD89D /* uninstallapp04.png in Resources */,
 				F876428521E75DCD00C23611 /* fr.png in Resources */,
 				5CA3562F21DF4A4900BCD89D /* protectmachine07@2x.png in Resources */,
-				5CA3574C21DF511100BCD89D /* bigfile10.png in Resources */,
 				795E866F24C85DDC006A6D30 /* loginitem04@2x.png in Resources */,
 				5CA3577721DF511100BCD89D /* uninstallapp06@2x.png in Resources */,
 				F876426A21E75DCD00C23611 /* languages@2x.png in Resources */,
@@ -2061,12 +1685,8 @@
 				F87642AA21E75DCD00C23611 /* nb.png in Resources */,
 				F876428A21E75DCD00C23611 /* fi.png in Resources */,
 				5CA3576E21DF511100BCD89D /* uninstallapp10.png in Resources */,
-				5CA3565821DF4A4900BCD89D /* samephoto10@2x.png in Resources */,
 				DE097A9F26CE57E100EBFA39 /* space_icon04@2x.png in Resources */,
-				5CA3568521DF4A4900BCD89D /* duplidatefile05@2x.png in Resources */,
 				F876428721E75DCD00C23611 /* ko.png in Resources */,
-				5CA3575D21DF511100BCD89D /* bigfile03@2x.png in Resources */,
-				5CA3564F21DF4A4900BCD89D /* samephoto14@2x.png in Resources */,
 				5CA3577E21DF511100BCD89D /* uninstallapp09@2x.png in Resources */,
 				5CA3564821DF4A4900BCD89D /* protectmachine12.png in Resources */,
 				F87642B321E75DCD00C23611 /* he@2x.png in Resources */,
@@ -2076,28 +1696,16 @@
 				5CA3562721DF4A4900BCD89D /* privacyclean08@2x.png in Resources */,
 				795E867624C85DDC006A6D30 /* loginitem09@2x.png in Resources */,
 				5CA3577921DF511100BCD89D /* uninstallapp11@2x.png in Resources */,
-				5CA3566221DF4A4900BCD89D /* samephoto05@2x.png in Resources */,
-				5CA3564E21DF4A4900BCD89D /* samephoto08@2x.png in Resources */,
 				F876428621E75DCD00C23611 /* nn@2x.png in Resources */,
 				5CA3561521DF4A4900BCD89D /* privacyclean13@2x.png in Resources */,
 				F876428021E75DCD00C23611 /* tr@2x.png in Resources */,
 				5CA3563321DF4A4900BCD89D /* protectmachine09@2x.png in Resources */,
-				5CA3575321DF511100BCD89D /* bigfile06@2x.png in Resources */,
 				DE097AA526CE57E100EBFA39 /* space_icon10@2x.png in Resources */,
 				5CA3563021DF4A4900BCD89D /* protectmachine09.png in Resources */,
-				5CA3567721DF4A4900BCD89D /* duplidatefile07.png in Resources */,
-				5CA3565721DF4A4900BCD89D /* samephoto02@2x.png in Resources */,
 				5CA3561C21DF4A4900BCD89D /* privacyclean06.png in Resources */,
-				5CA3566421DF4A4900BCD89D /* samephoto07@2x.png in Resources */,
-				5CA3566F21DF4A4900BCD89D /* duplidatefile01.png in Resources */,
-				5CA3566721DF4A4900BCD89D /* samephoto03@2x.png in Resources */,
 				F876426421E75DCD00C23611 /* lv.png in Resources */,
-				5CA3565321DF4A4900BCD89D /* samephoto10.png in Resources */,
-				5CA3565F21DF4A4900BCD89D /* samephoto00.png in Resources */,
 				F876427221E75DCD00C23611 /* ru@2x.png in Resources */,
-				5CA3565D21DF4A4900BCD89D /* samephoto00@2x.png in Resources */,
 				F813DF582251FBE500A9D961 /* ToolConfig.plist in Resources */,
-				5CA3575921DF511100BCD89D /* bigfile00@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

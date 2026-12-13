@@ -16,7 +16,6 @@
 
 @interface LMCleanScanViewController : QMBaseViewController
 
-@property (nonatomic, assign) long long fileMoveTotalNum;
 @property (nonatomic, weak, readonly) IBOutlet LMButton *startScanBtn;
 @property (nonatomic, weak, readonly) IBOutlet LMButton *resultBtn;
 @property (nonatomic, weak, readonly) IBOutlet NSTextField *mainViewTitleLabel;

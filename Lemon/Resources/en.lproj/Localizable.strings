@@ -8,8 +8,6 @@
 "LEMON_LANGUAGE" = "EN";
 "确定" = "Yes";
 "取消" = "Cancel";
-"相似照片清理" = "Similar photos";
-"暂不支持Mac OS 10.10及以下的版本哟！" = "Tencent Lemon Cleaner does not support Mac OSX 10.10 or below.";
 "自动检测卸载残留" = "Detect linked files when uninstalling an application";
 "需要保持状态栏开启才能正常使用。开启后，当拖动应用到废纸篓卸载时，将提示强力\n清理残留文件。" = "Please add menu bar icon to make it work. If enabled, you will be prompted to clean \nleftovers when dragging an application to the trash to uninstall.";
 "关闭主面板" = "When click close icon";

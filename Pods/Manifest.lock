@@ -15,27 +15,8 @@ PODS:
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
-  - LemonBigOldFile (0.1.0):
-    - AFNetworking (= 3.2.1)
-    - LemonFileManager
-    - Masonry (= 1.1.0)
-    - QMCoreFunction
-    - QMUICommon
-  - LemonDuplicateFile (0.1.0):
-    - AFNetworking (= 3.2.1)
-    - FMDB (= 2.7.5)
-    - LemonFileManager
-    - LemonStat
-    - Masonry (= 1.1.0)
-    - QMCoreFunction
-    - QMUICommon
   - LemonFileManager (0.1.0):
     - QMCoreFunction
-  - LemonFileMove (0.1.0):
-    - LemonFileManager
-    - Masonry (= 1.1.0)
-    - QMCoreFunction
-    - QMUICommon
   - LemonHardware (0.1.0):
     - AFNetworking (= 3.2.1)
     - Masonry (~> 1.1.0)
@@ -50,14 +31,6 @@ PODS:
     - QMUICommon
   - LemonNetSpeed (0.1.0):
     - AFNetworking (= 3.2.1)
-    - LemonStat
-    - Masonry (= 1.1.0)
-    - QMCoreFunction
-    - QMUICommon
-  - LemonPhotoClean (0.1.0):
-    - AFNetworking (= 3.2.1)
-    - FMDB (= 2.7.5)
-    - LemonFileManager
     - LemonStat
     - Masonry (= 1.1.0)
     - QMCoreFunction
@@ -95,14 +68,10 @@ PODS:
 DEPENDENCIES:
   - AFNetworking (= 3.2.1)
   - FMDB (= 2.7.5)
-  - LemonBigOldFile (from `./localPod/LemonBigOldFile`)
-  - LemonDuplicateFile (from `./localPod/LemonDuplicateFile`)
   - LemonFileManager (from `./localPod/LemonFileManager`)
-  - LemonFileMove (from `./localPod/LemonFileMove`)
   - LemonHardware (from `./localPod/LemonHardware`)
   - LemonLoginItemManager (from `./localPod/LemonLoginItemManager`)
   - LemonNetSpeed (from `./localPod/LemonNetSpeed`)
-  - LemonPhotoClean (from `./localPod/LemonPhotoClean`)
   - LemonPrivacyClean (from `./localPod/LemonPrivacyClean`)
   - LemonSpaceAnalyse (from `./localPod/LemonSpaceAnalyse`)
   - LemonStat (from `./localPod/LemonStat`)
@@ -120,22 +89,14 @@ SPEC REPOS:
     - YMTreeMap
 
 EXTERNAL SOURCES:
-  LemonBigOldFile:
-    :path: "./localPod/LemonBigOldFile"
-  LemonDuplicateFile:
-    :path: "./localPod/LemonDuplicateFile"
   LemonFileManager:
     :path: "./localPod/LemonFileManager"
-  LemonFileMove:
-    :path: "./localPod/LemonFileMove"
   LemonHardware:
     :path: "./localPod/LemonHardware"
   LemonLoginItemManager:
     :path: "./localPod/LemonLoginItemManager"
   LemonNetSpeed:
     :path: "./localPod/LemonNetSpeed"
-  LemonPhotoClean:
-    :path: "./localPod/LemonPhotoClean"
   LemonPrivacyClean:
     :path: "./localPod/LemonPrivacyClean"
   LemonSpaceAnalyse:
@@ -154,14 +115,10 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   AFNetworking: cb604b1c2bded0871f5f61f5d53653739e841d6b
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
-  LemonBigOldFile: a07cc1b63a02a3798dd4695084ef4ada9c98dc20
-  LemonDuplicateFile: 07356a541fe41e1ca2673d8df48a2cd00dc5b9ff
   LemonFileManager: 34e8907a876162f04ae7cc1ccaaf762d262ca604
-  LemonFileMove: 3d9fed730fab0a26a97b432d6f9c203fbded169a
   LemonHardware: 61f33e9187c0f1b630cf657e3b0ac7c61a420c78
   LemonLoginItemManager: 51ea13aff020ebb82ef5f76859fc154b6196b808
   LemonNetSpeed: 3f86794e238cefad6b12c4b10c00771707f695dc
-  LemonPhotoClean: b612767f6390905383ccce0409b5818e365292b9
   LemonPrivacyClean: d08bd618403267818421f052a25ec78ac8f0871c
   LemonSpaceAnalyse: b4bd7bc9d709c36b5c96c41d551e9a7fe720a22d
   LemonStat: ef56b4f1d8f30ef8f168aaecb905baa2691c20c9
@@ -172,6 +129,6 @@ SPEC CHECKSUMS:
   QMUICommon: e2f5520cce7e70c46b2297294d7656a30b8e0c4f
   YMTreeMap: 8bd766573bc5005cf6b6f5d2674e4225ee734f6e
 
-PODFILE CHECKSUM: 2459ccb1885bc5194db0efa26ea7374ab4eb14bc
+PODFILE CHECKSUM: 0a36b00e9a7d82d2160b7d5730972a3d756cdde9
 
 COCOAPODS: 1.16.2
