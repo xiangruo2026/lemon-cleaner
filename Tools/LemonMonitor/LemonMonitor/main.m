@@ -13,6 +13,8 @@
 #import "LMUtilFunc.h"
 #import <QMUICommon/SharedPrefrenceManager.h>
 #import <QMCoreFunction/QMShellExcuteHelper.h>
+#import <LemonUninstaller/AppTrashDel.h>
+#include <unistd.h>
 
 CFAbsoluteTime g_startTime = 0;
 
@@ -50,6 +52,93 @@ Boolean trashCheck(){
     }else{
         // NSLog(@" %s can't get new apps", kTrashChanged_cstr);
         return false;
+    }
+}
+
+static int LMRunLaunchctl(NSArray<NSString *> *arguments)
+{
+    NSTask *task = [[NSTask alloc] init];
+    task.launchPath = @"/bin/launchctl";
+    task.arguments = arguments;
+    task.standardOutput = [NSFileHandle fileHandleWithNullDevice];
+    task.standardError = [NSFileHandle fileHandleWithNullDevice];
+    @try {
+        [task launch];
+        [task waitUntilExit];
+        return task.terminationStatus;
+    } @catch (NSException *exception) {
+        NSLog(@"LemonMonitor launchctl %@ exception: %@", arguments, exception);
+        return -1;
+    }
+}
+
+// 嵌在 Tencent Lemon.app 里的登录项继续走原来的系统级 LaunchAgent。
+// 独立拷贝（路径里没有主程序包名）才给自己注册用户级登录项。
+static BOOL LMIsNestedInTencentLemon(void)
+{
+    NSString *executable = [[NSBundle mainBundle] executablePath];
+    return [executable containsString:MAIN_APP_NAME];
+}
+
+static void LMInstallStandaloneLoginAgent(BOOL startedByLoginAgent)
+{
+    NSString *executable = [[NSBundle mainBundle] executablePath];
+    if (executable.length == 0) {
+        return;
+    }
+    NSString *agentsDir = [@"~/Library/LaunchAgents" stringByExpandingTildeInPath];
+    NSError *error = nil;
+    if (![[NSFileManager defaultManager] createDirectoryAtPath:agentsDir
+                                   withIntermediateDirectories:YES
+                                                    attributes:nil
+                                                         error:&error]) {
+        NSLog(@"LemonMonitor create LaunchAgents failed: %@", error);
+        return;
+    }
+
+    NSString *plistPath = [agentsDir stringByAppendingPathComponent:[MONITOR_LAUNCHD_PATH lastPathComponent]];
+    NSString *bootArg = [NSString stringWithFormat:@"%lu", (unsigned long)LemonMonitorRunningOSBoot];
+    NSArray *programArguments = @[executable, bootArg];
+    NSDictionary *existing = [NSDictionary dictionaryWithContentsOfFile:plistPath];
+    BOOL samePath = [existing[@"ProgramArguments"] isEqualToArray:programArguments];
+    if (!samePath) {
+        NSDictionary *plist = @{
+            @"Label": MONITOR_LAUNCHD_LABLE,
+            @"LimitLoadToSessionType": @"Aqua",
+            @"RunAtLoad": @YES,
+            @"ProgramArguments": programArguments,
+        };
+        if (![plist writeToFile:plistPath atomically:YES]) {
+            NSLog(@"LemonMonitor write login agent failed: %@", plistPath);
+            return;
+        }
+    }
+
+    uid_t uid = getuid();
+    NSString *domain = [NSString stringWithFormat:@"gui/%d", uid];
+    NSString *target = [NSString stringWithFormat:@"%@/%@", domain, MONITOR_LAUNCHD_LABLE];
+    BOOL loaded = LMRunLaunchctl(@[@"print", target]) == 0;
+    // 自己就是这个 agent 拉起来的时候不要 bootout，否则会把菜单栏进程杀掉。
+    if (!samePath && loaded && !startedByLoginAgent) {
+        LMRunLaunchctl(@[@"bootout", target]);
+        loaded = NO;
+    }
+    if (!loaded) {
+        int status = LMRunLaunchctl(@[@"bootstrap", domain, plistPath]);
+        if (status != 0) {
+            LMRunLaunchctl(@[@"load", @"-w", plistPath]);
+        }
+    }
+}
+
+static void LMInstallStandaloneTrashWatch(void)
+{
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    if ([defaults objectForKey:IS_ENABLE_TRASH_WATCH] == nil) {
+        [SharedPrefrenceManager putBool:YES withKey:IS_ENABLE_TRASH_WATCH];
+    }
+    if ([SharedPrefrenceManager getBool:IS_ENABLE_TRASH_WATCH]) {
+        [AppTrashDel enableTrashWatch:YES];
     }
 }
 
@@ -199,11 +288,30 @@ int main(int argc, const char * argv[])
             return 0;
         }
     }
+    else if (argc == 1 && !LMIsNestedInTencentLemon())
+    {
+        // 嵌在 Tencent Lemon.app 里的登录项仍要求带参数。独立 app 双击没有参数，按菜单打开。
+        [[LemonMonitroHelpParams sharedInstance] setStartParamsCmd:LemonMonitorRunningMenu];
+    }
     else
     {
         return 0;
     }
-    
+
+    if (!LMIsNestedInTencentLemon()) {
+        NSUInteger runningCount = [[NSRunningApplication runningApplicationsWithBundleIdentifier:MONITOR_APP_BUNDLEID] count];
+        if (runningCount > 1) {
+            return 0;
+        }
+        BOOL startedByLoginAgent = NO;
+        if (argc == 2) {
+            NSString *bootArg = [NSString stringWithFormat:@"%lu", (unsigned long)LemonMonitorRunningOSBoot];
+            startedByLoginAgent = [[NSString stringWithUTF8String:argv[1]] isEqualToString:bootArg];
+        }
+        LMInstallStandaloneLoginAgent(startedByLoginAgent);
+        LMInstallStandaloneTrashWatch();
+    }
+
     return NSApplicationMain(argc, argv);
 }
 

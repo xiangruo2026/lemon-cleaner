@@ -54,6 +54,9 @@
 //#define MONITOR_APP_PATH        [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:MONITOR_APP_NAME]
 
 #define APP_SUPPORT_PATH                        @"/Library/Application Support/Lemon"
+// 独立 LemonMonitor 安装 root daemon 时写入。没有 Tencent Lemon.app 时，
+// 只要这个标记还在，daemon 就继续提供 CPU 温度和风扇转速。
+#define STANDALONE_MONITOR_MARKER               @"/Library/Application Support/Lemon/standalone-monitor"
 #define APP_SUPPORT_PATH2                       @"/Library/Application Support/com.tencent.Lemon"
 #define APP_SUPPORT_PATH_MONITOR                @"/Library/Application Support/com.tencent.LemonMonitor"
 #define APP_SUPPORT_PATH_OLD_MONITOR            @"/Library/Application Support/com.tencent.Lemon-Menu-Bar"

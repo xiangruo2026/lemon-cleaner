@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - m6-cpu-temp
+  pull_request:
+    branches:
+      - m6-cpu-temp
 
 permissions:
   contents: read
@@ -152,4 +155,189 @@ jobs:
         with:
           name: lemon-cleaner-m6
           path: dist/lemon-cleaner-m6.*
+          if-no-files-found: error
+
+  monitor:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          set -euo pipefail
+          if [[ -d /Applications/Xcode.app ]]; then
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
+          xcodebuild -version
+          xcodebuild -workspace Lemon.xcworkspace -list
+
+      - name: Install CocoaPods if needed
+        run: |
+          set -euo pipefail
+          if [[ -d Pods/Pods.xcodeproj ]] && diff -q Podfile.lock Pods/Manifest.lock >/dev/null; then
+            echo "Vendored Pods match Podfile.lock; skipping pod install."
+            exit 0
+          fi
+          if ! command -v pod >/dev/null 2>&1; then
+            brew install cocoapods
+          fi
+          pod install
+
+      - name: Build LemonMonitor and LemonDaemon Release
+        run: |
+          set -euo pipefail
+
+          sdk_lib="$(xcrun --sdk macosx --show-sdk-path)/usr/lib"
+          if [[ ! -e "${sdk_lib}/libstdc++.tbd" && -e "${sdk_lib}/libc++.tbd" ]]; then
+            sudo ln -sf libc++.tbd "${sdk_lib}/libstdc++.tbd"
+          fi
+
+          deploy_target="12.0"
+          sdk_settings="$(xcrun --sdk macosx --show-sdk-path)/SDKSettings.json"
+          if [[ -f "${sdk_settings}" ]]; then
+            parsed="$(plutil -extract MinimalDeploymentTarget raw "${sdk_settings}" 2>/dev/null || true)"
+            if [[ -z "${parsed}" ]]; then
+              parsed="$(plutil -extract MinimumDeploymentTarget raw "${sdk_settings}" 2>/dev/null || true)"
+            fi
+            if [[ -n "${parsed}" ]]; then
+              deploy_target="${parsed}"
+            fi
+          fi
+          echo "MACOSX_DEPLOYMENT_TARGET=${deploy_target}"
+
+          sign_overrides=(
+            CODE_SIGN_STYLE=Manual
+            CODE_SIGN_IDENTITY="-"
+            CODE_SIGNING_ALLOWED=YES
+            CODE_SIGNING_REQUIRED=NO
+            DEVELOPMENT_TEAM=""
+            PROVISIONING_PROFILE_SPECIFIER=""
+            OTHER_CODE_SIGN_FLAGS="--timestamp=none -o library --deep"
+            ENABLE_HARDENED_RUNTIME=NO
+            "MACOSX_DEPLOYMENT_TARGET=${deploy_target}"
+          )
+
+          build_scheme() {
+            local scheme="$1"
+            local status_file="$2"
+            local status=0
+            set +e
+            xcodebuild \
+              -workspace Lemon.xcworkspace \
+              -scheme "${scheme}" \
+              -configuration Release \
+              -destination "generic/platform=macOS" \
+              -derivedDataPath "${RUNNER_TEMP}/DerivedData" \
+              "${sign_overrides[@]}" \
+              build
+            status=$?
+            set -e
+            echo "${status}" > "${status_file}"
+            echo "xcodebuild ${scheme} exited ${status}"
+            return 0
+          }
+
+          # LemonMonitor is its own app target. LemonDaemon is the root helper
+          # that reads AppleSMC, including the Mac mini M6 temperature keys.
+          build_scheme LemonMonitor "${RUNNER_TEMP}/lemon-monitor-status"
+          build_scheme LemonDaemon "${RUNNER_TEMP}/lemon-daemon-status"
+          monitor_status="$(cat "${RUNNER_TEMP}/lemon-monitor-status")"
+          daemon_status="$(cat "${RUNNER_TEMP}/lemon-daemon-status")"
+
+          app=""
+          while IFS= read -r candidate; do
+            app="${candidate}"
+            break
+          done < <(find "${RUNNER_TEMP}/DerivedData/Build/Products" -type d -name "LemonMonitor.app" ! -path "*.dSYM/*")
+          daemon=""
+          while IFS= read -r candidate; do
+            daemon="${candidate}"
+            break
+          done < <(find "${RUNNER_TEMP}/DerivedData/Build/Products" -type f -name "LemonDaemon" ! -path "*.dSYM/*")
+          if [[ "${monitor_status}" -ne 0 ]]; then
+            if [[ -z "${app}" || ! -e "${app}/Contents/MacOS/LemonMonitor" ]]; then
+              exit "${monitor_status}"
+            fi
+          fi
+          if [[ "${daemon_status}" -ne 0 ]]; then
+            if [[ -z "${daemon}" || ! -x "${daemon}" ]]; then
+              exit "${daemon_status}"
+            fi
+          fi
+          if [[ "${monitor_status}" -ne 0 || "${daemon_status}" -ne 0 ]]; then
+            echo "xcodebuild exited non-zero after producing the products. Continuing so they can be ad-hoc signed."
+          fi
+
+      - name: Package standalone LemonMonitor
+        run: |
+          set -euo pipefail
+          pick_product() {
+            local mode="$1"
+            local name="$2"
+            local preferred=""
+            local fallback=""
+            while IFS= read -r candidate; do
+              if [[ "${candidate}" == */Release/* ]]; then
+                preferred="${candidate}"
+                break
+              fi
+              if [[ -z "${fallback}" ]]; then
+                fallback="${candidate}"
+              fi
+            done < <(find "${RUNNER_TEMP}/DerivedData/Build/Products" -type "${mode}" -name "${name}" ! -path "*.dSYM/*")
+            if [[ -n "${preferred}" ]]; then
+              printf '%s\n' "${preferred}"
+            else
+              printf '%s\n' "${fallback}"
+            fi
+          }
+          app="$(pick_product d LemonMonitor.app)"
+          daemon="$(pick_product f LemonDaemon)"
+          if [[ -z "${app}" || ! -e "${app}/Contents/MacOS/LemonMonitor" ]]; then
+            echo "LemonMonitor.app was not produced. Products:"
+            find "${RUNNER_TEMP}/DerivedData/Build/Products" -maxdepth 3 -type d -name "*.app" || true
+            exit 1
+          fi
+          if [[ -z "${daemon}" || ! -x "${daemon}" ]]; then
+            echo "LemonDaemon was not produced."
+            find "${RUNNER_TEMP}/DerivedData/Build/Products" -maxdepth 3 -type f -name "LemonDaemon" || true
+            exit 1
+          fi
+
+          sign() { codesign --force --sign - --timestamp=none "$@"; }
+          find "${app}" -depth \( -name '*.framework' -o -name '*.app' -o -name '*.xpc' \) -print | while IFS= read -r item; do
+            if [[ "${item}" == "${app}" ]]; then
+              continue
+            fi
+            sign "${item}"
+          done
+          if [[ -d "${app}/Contents/Frameworks" ]]; then
+            find "${app}/Contents/Frameworks" -maxdepth 1 -type f -print | while IFS= read -r item; do
+              sign "${item}"
+            done
+          fi
+          sign --entitlements "Tools/LemonMonitor/LemonMonitor/LemonMonitor.entitlements" "${app}"
+          codesign --verify --verbose=2 "${app}"
+          sign "${daemon}"
+
+          mkdir -p dist/lemon-monitor
+          ditto "${app}" "dist/lemon-monitor/LemonMonitor.app"
+          cp "${daemon}" "dist/lemon-monitor/LemonDaemon"
+          chmod 755 "dist/lemon-monitor/LemonDaemon"
+          cp "Lemon/PreLaunch/com.tencent.Lemon.plist" "dist/lemon-monitor/com.tencent.Lemon.plist"
+          cp "Tools/LemonMonitor/standalone/install-daemon.sh" "dist/lemon-monitor/install-daemon.sh"
+          cp "Tools/LemonMonitor/standalone/uninstall-daemon.sh" "dist/lemon-monitor/uninstall-daemon.sh"
+          cp "Tools/LemonMonitor/STANDALONE.md" "dist/lemon-monitor/STANDALONE.md"
+          chmod 755 "dist/lemon-monitor/install-daemon.sh" "dist/lemon-monitor/uninstall-daemon.sh"
+          ditto -c -k --keepParent "dist/lemon-monitor" "dist/lemon-monitor.zip"
+          rm -rf "dist/lemon-monitor"
+          ls -lh dist
+
+      - name: Upload lemon-monitor
+        uses: actions/upload-artifact@v4
+        with:
+          name: lemon-monitor
+          path: dist/lemon-monitor.zip
           if-no-files-found: error

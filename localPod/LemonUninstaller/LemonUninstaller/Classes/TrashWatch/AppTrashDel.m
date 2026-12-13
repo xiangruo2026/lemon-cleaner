@@ -15,6 +15,7 @@
 #import <QMCoreFunction/QMShellExcuteHelper.h>
 #import <QMUICommon/SharedPrefrenceManager.h>
 #import <AppKit/AppKit.h>
+#include <unistd.h>
 
 #ifndef IS_ENABLE_TRASH_WATCH
 #define IS_ENABLE_TRASH_WATCH @"enable_trash_watch"
@@ -29,11 +30,48 @@
 
 @implementation AppTrashDel
 
+static int LMRunLaunchctl(NSArray<NSString *> *arguments)
+{
+    NSTask *task = [[NSTask alloc] init];
+    task.launchPath = @"/bin/launchctl";
+    task.arguments = arguments;
+    task.standardOutput = [NSFileHandle fileHandleWithNullDevice];
+    task.standardError = [NSFileHandle fileHandleWithNullDevice];
+    @try {
+        [task launch];
+        [task waitUntilExit];
+        return task.terminationStatus;
+    } @catch (NSException *exception) {
+        NSLog(@"launchctl %@ exception: %@", arguments, exception);
+        return -1;
+    }
+}
+
+// 从 LemonMonitor 进程调用时，监听项要指向当前可执行文件。
+// 从主程序调用时保持模板里的登录项路径。
++ (NSString *)runningMonitorExecutable
+{
+    NSBundle *bundle = [NSBundle mainBundle];
+    if (![bundle.bundleIdentifier isEqualToString:MONITOR_APP_BUNDLEID]) {
+        return nil;
+    }
+    NSString *executable = bundle.executablePath;
+    if (executable.length == 0) {
+        return nil;
+    }
+    if (![[NSFileManager defaultManager] isExecutableFileAtPath:executable]) {
+        return nil;
+    }
+    return executable;
+}
+
 // 只是启动 监听 plist,plist 启动时会通知 Daemon, Daemon以普通权限启动,然后利用全局通知通知 Monitor(或 Lemon)启动卸载残留弹窗. (收到通知的间隔可能比较长)
 + (BOOL)enableTrashWatch:(BOOL)isEnable{
     NSLog(@"%s, enable:%d", __FUNCTION__, isEnable);
-    NSString *cmd = nil;
-    NSString *plistDstPath = [[@"~" stringByAppendingPathComponent:TRASH_MONITOR_LAUNCHD_PATH] stringByExpandingTildeInPath];
+    // TRASH_MONITOR_LAUNCHD_PATH 以 / 开头。stringByAppendingPathComponent: 遇到绝对路径会丢掉前面的 "~"，
+    // 结果写到系统目录 /Library/LaunchAgents，普通用户写不进去。独立 app 必须落在用户自己的 LaunchAgents。
+    NSString *plistDstPath = [[@"~/Library/LaunchAgents" stringByExpandingTildeInPath]
+                              stringByAppendingPathComponent:[TRASH_MONITOR_LAUNCHD_PATH lastPathComponent]];
     NSFileManager *fileMgr = [NSFileManager defaultManager];
     if (isEnable) {
         
@@ -41,8 +79,28 @@
         srcPath = [srcPath stringByAppendingPathComponent:[TRASH_MONITOR_LAUNCHD_PATH lastPathComponent]];
 
         [fileMgr removeItemAtPath:plistDstPath error:nil];
-        
-        NSMutableDictionary *trashMonitorConfig = [[NSMutableDictionary alloc] initWithContentsOfFile:srcPath];
+
+        NSMutableDictionary *trashMonitorConfig = nil;
+        if ([fileMgr fileExistsAtPath:srcPath]) {
+            trashMonitorConfig = [[NSMutableDictionary alloc] initWithContentsOfFile:srcPath];
+        }
+        NSString *monitorExe = [self runningMonitorExecutable];
+        if (trashMonitorConfig == nil) {
+            if (monitorExe.length == 0) {
+                NSLog(@"trash plist template missing and no monitor executable. src:%@", srcPath);
+                return NO;
+            }
+            trashMonitorConfig = [@{
+                @"Label": TRASH_MONITOR_LAUNCHD_LABLE,
+                @"RunAtLoad": @NO,
+            } mutableCopy];
+        }
+        if (monitorExe.length > 0) {
+            trashMonitorConfig[@"ProgramArguments"] = @[
+                monitorExe,
+                [NSString stringWithUTF8String:kTrashChanged_cstr]
+            ];
+        }
         
         NSString *userTrashPath = [@"~/.Trash" stringByExpandingTildeInPath];
         [trashMonitorConfig setObject:@[userTrashPath] forKey:@"WatchPaths"];
@@ -50,9 +108,8 @@
         // 检查~/Library/LaunchAgents文件夹是否存在
         NSString *userLaunchAgentsPath = [@"~/Library/LaunchAgents" stringByExpandingTildeInPath];
         if (![fileMgr fileExistsAtPath:userLaunchAgentsPath]) {
-            // 创建文件夹
             NSError *error = nil;
-            [fileMgr createDirectoryAtPath:userLaunchAgentsPath withIntermediateDirectories:NO attributes:nil error:&error];
+            [fileMgr createDirectoryAtPath:userLaunchAgentsPath withIntermediateDirectories:YES attributes:nil error:&error];
             
             if (error) {
                 NSLog(@"create userLaunchAgentsPath: %@", error.localizedDescription);
@@ -73,17 +130,22 @@
             return NO;
         }
 
-        cmd = [NSString stringWithFormat:@"launchctl load -w %@", plistDstPath];
-        int ret = system([cmd UTF8String]);
-        NSLog(@"[TraskWatch] load failed : %d", ret);
+        uid_t uid = getuid();
+        NSString *domain = [NSString stringWithFormat:@"gui/%d", uid];
+        NSString *target = [NSString stringWithFormat:@"%@/%@", domain, TRASH_MONITOR_LAUNCHD_LABLE];
+        LMRunLaunchctl(@[@"bootout", target]);
+        int ret = LMRunLaunchctl(@[@"bootstrap", domain, plistDstPath]);
+        NSLog(@"[TraskWatch] bootstrap result : %d", ret);
         if (0 != ret) {
-            cmd = [NSString stringWithFormat:@"launchctl bootstrap gui/501 %@", plistDstPath];
-            ret = system([cmd UTF8String]);
-            NSLog(@"[TraskWatch] bootstrap result : %d", ret);
+            ret = LMRunLaunchctl(@[@"load", @"-w", plistDstPath]);
+            NSLog(@"[TraskWatch] load result : %d", ret);
         }
     } else {
-        cmd = [NSString stringWithFormat:@"launchctl remove %@", TRASH_MONITOR_LAUNCHD_LABLE];
-        system([cmd UTF8String]);
+        uid_t uid = getuid();
+        NSString *domain = [NSString stringWithFormat:@"gui/%d", uid];
+        NSString *target = [NSString stringWithFormat:@"%@/%@", domain, TRASH_MONITOR_LAUNCHD_LABLE];
+        LMRunLaunchctl(@[@"bootout", target]);
+        LMRunLaunchctl(@[@"remove", TRASH_MONITOR_LAUNCHD_LABLE]);
         [fileMgr removeItemAtPath:plistDstPath error:nil];
     }
     

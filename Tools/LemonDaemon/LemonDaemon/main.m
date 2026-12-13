@@ -106,6 +106,21 @@ BOOL isAppRunningBundleId(NSString *bundelId){
     return [runnings count] > 0;
 }
 
+// 菜单栏进程不直接打开 AppleSMC。温度和风扇在这里读。
+// 完整 Lemon 用 /Applications/Tencent Lemon.app 作为“产品还在”的标记。
+// 独立 LemonMonitor 没有那个 app，改由 install-daemon.sh 留下 STANDALONE_MONITOR_MARKER。
+static BOOL lemonInstallShouldStayResident(void)
+{
+    NSFileManager *fm = [NSFileManager defaultManager];
+    if ([fm fileExistsAtPath:DEFAULT_APP_PATH]) {
+        return YES;
+    }
+    if ([fm fileExistsAtPath:STANDALONE_MONITOR_MARKER]) {
+        return YES;
+    }
+    return NO;
+}
+
 
 
 int main(int argc, const char * argv[])
@@ -212,8 +227,9 @@ int main(int argc, const char * argv[])
         // daemon 内存占用极低，保持常驻等待 XPC 连接。
         // 退出逻辑由 clientExit() 负责（现在也改为不退出）。
         
-        // 卸载自身(当Monitor的卸载机制出现异常,Agent下次启动时(比如开机时)卸载自身)
-        if (![[NSFileManager defaultManager] fileExistsAtPath:DEFAULT_APP_PATH])
+        // 卸载自身(当 Monitor 的卸载机制出现异常，Agent 下次启动时卸载自身)。
+        // 独立菜单栏应用没有 Tencent Lemon.app，但安装脚本会留下 standalone-monitor 标记。
+        if (!lemonInstallShouldStayResident())
         {
             NSLog(@"LemonDaemon DEFAULT_APP_PATH error， begin to uninstall");
             uninstallCastle();
