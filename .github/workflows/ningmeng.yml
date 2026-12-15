@@ -15,7 +15,9 @@ permissions:
   actions: write
 
 concurrency:
-  group: ningmeng-${{ github.ref }}
+  # One queue slot for this workflow. Push and pull_request would otherwise
+  # each wait on the same xcode-27 runner.
+  group: ningmeng-xcode-27
   cancel-in-progress: true
 
 jobs:
