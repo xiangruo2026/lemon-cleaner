@@ -1,0 +1,129 @@
+name: Ningmeng
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ningmeng-monitor
+  pull_request:
+    branches:
+      - ningmeng-monitor
+      - master
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: ningmeng-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode and SDK
+        run: |
+          set -euo pipefail
+          if [[ -d /Applications/Xcode.app ]]; then
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-path
+          xcrun --sdk macosx --show-sdk-version
+          sw_vers
+          uname -m
+
+      - name: Check unused resources
+        run: bash Ningmeng/ci/check-unused.sh
+
+      - name: Build Ningmeng Release
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Ningmeng/Ningmeng.xcodeproj \
+            -scheme Ningmeng \
+            -configuration Release \
+            -destination "generic/platform=macOS" \
+            -derivedDataPath "${RUNNER_TEMP}/DerivedData" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM="" \
+            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+            ENABLE_HARDENED_RUNTIME=NO \
+            MACOSX_DEPLOYMENT_TARGET=27.0 \
+            build
+
+      - name: Ad-hoc sign, measure, and make a disk image
+        run: |
+          set -euo pipefail
+          app=""
+          while IFS= read -r candidate; do
+            app="${candidate}"
+            break
+          done < <(find "${RUNNER_TEMP}/DerivedData/Build/Products" -type d -name "Ningmeng.app")
+          if [[ -z "${app}" || ! -e "${app}/Contents/MacOS/Ningmeng" ]]; then
+            echo "Ningmeng.app was not produced. Products:"
+            find "${RUNNER_TEMP}/DerivedData/Build/Products" -maxdepth 4 -type d -name "*.app" || true
+            exit 1
+          fi
+
+          appex=""
+          while IFS= read -r candidate; do
+            appex="${candidate}"
+            break
+          done < <(find "${app}" -type d -name "NingmengWidget.appex")
+          if [[ -z "${appex}" ]]; then
+            echo "widget extension was not embedded"
+            find "${app}" -maxdepth 4 -type d
+            exit 1
+          fi
+
+          sign() { codesign --force --sign - --timestamp=none "$@"; }
+          sign --entitlements "Ningmeng/Widget/Widget.entitlements" "${appex}"
+          sign --entitlements "Ningmeng/Ningmeng.entitlements" "${app}"
+          codesign --verify --verbose=2 "${app}"
+
+          if find "${app}" \( -name '*.png' -o -name '*.jpg' -o -name '*.storyboard' -o -name '*.xib' \) | grep -q .; then
+            echo "built app contains loose images or interface files"
+            find "${app}" \( -name '*.png' -o -name '*.jpg' -o -name '*.storyboard' -o -name '*.xib' \)
+            exit 1
+          fi
+          if strings "${app}/Contents/MacOS/Ningmeng" | grep -F "com.tencent"; then
+            echo "binary contains com.tencent"
+            exit 1
+          fi
+          if [[ -d "${app}/Contents/Frameworks" ]]; then
+            echo "unexpected frameworks:"
+            find "${app}/Contents/Frameworks" -maxdepth 2 -type f
+            exit 1
+          fi
+
+          echo "APP_BUNDLE:"
+          du -sh "${app}"
+          app_kb="$(du -sk "${app}" | awk '{print $1}')"
+          echo "APP_BUNDLE_KB=${app_kb}"
+
+          mkdir -p dist
+          rm -f dist/ningmeng-1.0.0.dmg
+          hdiutil create \
+            -volname "Ningmeng" \
+            -srcfolder "${app}" \
+            -ov \
+            -format UDZO \
+            dist/ningmeng-1.0.0.dmg
+          ls -lh dist/ningmeng-1.0.0.dmg
+          echo "DMG_BYTES=$(stat -f%z dist/ningmeng-1.0.0.dmg)"
+
+      - name: Upload ningmeng-1.0.0
+        uses: actions/upload-artifact@v4
+        with:
+          name: ningmeng-1.0.0
+          path: dist/ningmeng-1.0.0.dmg
+          if-no-files-found: error
