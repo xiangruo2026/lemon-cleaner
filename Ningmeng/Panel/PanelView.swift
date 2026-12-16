@@ -27,6 +27,8 @@ struct PanelView: View {
             }
             .frame(width: 360)
         }
+        // Always reserve the halo margin so toggling the glow does not resize the panel.
+        .padding(FlowGlowOverlay.outset)
         .overlay {
             if model.style == .ring && model.flowGlowEnabled {
                 FlowGlowOverlay(
@@ -34,7 +36,6 @@ struct PanelView: View {
                     isActive: model.panelOpen,
                     isLight: scheme == .light
                 )
-                .padding(1)
             }
         }
     }

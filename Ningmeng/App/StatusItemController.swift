@@ -95,8 +95,10 @@ final class StatusItemController: NSObject {
         if size.height < 200 {
             size.height = host.intrinsicContentSize.height
         }
-        let width: CGFloat = 360
-        let height = min(900, max(240, size.height))
+        // Panel content is 360 pt wide; FlowGlowOverlay.outset is transparent
+        // margin on each side so the outward halo is not clipped by the window.
+        let width: CGFloat = 360 + FlowGlowOverlay.outset * 2
+        let height = min(900 + FlowGlowOverlay.outset * 2, max(240, size.height))
         if abs(panel.frame.width - width) > 1 || abs(panel.frame.height - height) > 1 {
             panel.setContentSize(NSSize(width: width, height: height))
             position(panel)
