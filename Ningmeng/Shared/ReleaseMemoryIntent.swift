@@ -1,6 +1,9 @@
 import AppIntents
-import Darwin
 import Foundation
+
+enum ReleaseBridge {
+    @MainActor static var onRequest: (() -> Void)?
+}
 
 struct ReleaseMemoryIntent: AppIntent {
     static var title: LocalizedStringResource = "释放内存"
@@ -9,7 +12,9 @@ struct ReleaseMemoryIntent: AppIntent {
 
     func perform() async throws -> some IntentResult {
         SnapshotStore.requestRelease()
-        notify_post(NingmengNotify.releaseMemory)
+        await MainActor.run {
+            ReleaseBridge.onRequest?()
+        }
         return .result()
     }
 }

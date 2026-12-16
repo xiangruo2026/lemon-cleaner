@@ -63,7 +63,7 @@ final class AppModel {
     private var junkHits: [JunkHit] = []
     private var scanGate: ScanGate?
     private var releasing = false
-    private var notifyToken: Int32 = 0
+    private var releaseWatch: DispatchSourceFileSystemObject?
     private var lastWidgetReload = Date.distantPast
     @ObservationIgnored private var status: StatusItemController?
 
@@ -75,7 +75,7 @@ final class AppModel {
     func start(status: StatusItemController) {
         self.status = status
         status.install(model: self)
-        registerRelease()
+        watchReleaseRequests()
         loop?.cancel()
         loop = Task { [engine] in
             await engine.prepare()
@@ -290,12 +290,26 @@ final class AppModel {
         checkForUpdates()
     }
 
-    private func registerRelease() {
-        notify_register_dispatch(NingmengNotify.releaseMemory, &notifyToken, DispatchQueue.main) { _ in
-            Task { @MainActor in
-                AppModel.shared.consumeReleaseRequest()
-            }
+    private func watchReleaseRequests() {
+        ReleaseBridge.onRequest = {
+            AppModel.shared.consumeReleaseRequest()
         }
+        guard releaseWatch == nil, let dir = SnapshotStore.directory() else { return }
+        let fd = open(dir.path, O_EVTONLY)
+        guard fd >= 0 else { return }
+        let source = DispatchSource.makeFileSystemObjectSource(
+            fileDescriptor: fd,
+            eventMask: .write,
+            queue: .main
+        )
+        source.setEventHandler {
+            AppModel.shared.consumeReleaseRequest()
+        }
+        source.setCancelHandler {
+            close(fd)
+        }
+        source.resume()
+        releaseWatch = source
     }
 
     private func consumeReleaseRequest() {

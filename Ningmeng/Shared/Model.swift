@@ -120,10 +120,6 @@ enum Prefs {
     static var store: UserDefaults { .standard }
 }
 
-enum NingmengNotify {
-    static let releaseMemory = "io.github.xiangruo2026.ningmeng.release"
-}
-
 enum AppGroup {
     static let id = "group.io.github.xiangruo2026.ningmeng"
 }
