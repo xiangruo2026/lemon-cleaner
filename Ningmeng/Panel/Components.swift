@@ -115,25 +115,52 @@ struct LetterBadge: View {
 struct TopAppList: View {
     var apps: [MemoryApp]
     var color: Color
+    var quit: (MemoryApp) -> Void
+    @State private var pending: MemoryApp?
 
     var body: some View {
         let peak = max(apps.map(\.bytes).max() ?? 1, 1)
-        VStack(spacing: 7) {
+        VStack(alignment: .leading, spacing: 7) {
             ForEach(apps) { app in
                 HStack(spacing: 8) {
                     LetterBadge(letter: app.letter, tint: app.tint)
                     Text(app.name)
                         .font(.system(size: 12))
                         .lineLimit(1)
+                        .truncationMode(.tail)
+                        .frame(width: 104, alignment: .leading)
                     BarTrack(fraction: Double(app.bytes) / Double(peak), color: color)
-                        .frame(width: 92)
+                        .frame(maxWidth: .infinity)
                     Text(Format.memoryAmount(app.bytes))
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                         .frame(width: 58, alignment: .trailing)
+                    Button("关闭") { pending = app }
+                        .buttonStyle(.plain)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(color)
+                        .help("强制退出这个应用")
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
+        }
+        .alert(
+            pending.map { "要强制退出“\($0.name)”吗？" } ?? "要强制退出这个应用吗？",
+            isPresented: Binding(
+                get: { pending != nil },
+                set: { if !$0 { pending = nil } }
+            )
+        ) {
+            Button("取消", role: .cancel) { pending = nil }
+            Button("强制退出", role: .destructive) {
+                if let pending {
+                    quit(pending)
+                }
+                pending = nil
+            }
+        } message: {
+            Text("强制退出可能会丢失还没保存的内容。")
         }
     }
 }

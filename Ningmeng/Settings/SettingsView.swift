@@ -62,7 +62,7 @@ struct SettingsView: View {
             }
 
             Section("传感器") {
-                Text("CPU 温度和风扇通过用户态 SMC 读取，不安装特权辅助程序。释放内存会在你确认后运行一次系统的 purge，把磁盘缓存交还出来。清理只把用户缓存和日志移到废纸篓。")
+                Text("CPU 温度和风扇通过用户态 SMC 读取，不安装特权辅助程序。释放内存会在本机申请并立刻交还一块缓存，不需要管理员密码。清理只把用户缓存和日志移到废纸篓。")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
