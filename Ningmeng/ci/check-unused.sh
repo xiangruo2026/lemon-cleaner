@@ -24,7 +24,7 @@ while IFS= read -r file; do
   if ! grep -q "$rel" "$project"; then
     note "source is not in the Xcode project: $rel"
   fi
-done < <(find Ningmeng -type f \( -name '*.swift' -o -name '*.c' -o -name '*.h' \) | sort)
+done < <(find Ningmeng -type f \( -name '*.swift' -o -name '*.c' -o -name '*.h' \) ! -path 'Ningmeng/ci/*' | sort)
 
 if grep -R -n -E \
   --include='*.swift' --include='*.c' --include='*.h' --include='*.plist' \
@@ -41,7 +41,7 @@ if [[ -e Ningmeng/Package.swift || -e Ningmeng/Podfile || -e Ningmeng/Cartfile ]
   note "third-party package manifest is present"
 fi
 
-grep -q 'MARKETING_VERSION = "\{0,1\}1.0.0"\{0,1\};' "$project" || note "marketing version is not 1.0.0"
+grep -q 'MARKETING_VERSION = "\{0,1\}1.0.1"\{0,1\};' "$project" || note "marketing version is not 1.0.1"
 grep -q 'MACOSX_DEPLOYMENT_TARGET = "\{0,1\}27.0"\{0,1\};' "$project" || note "deployment target is not 27.0"
 grep -q 'io.github.xiangruo2026.ningmeng' "$project" || note "app bundle id missing"
 grep -q 'io.github.xiangruo2026.ningmeng.widget' "$project" || note "widget bundle id missing"

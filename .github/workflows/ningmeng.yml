@@ -43,6 +43,24 @@ jobs:
       - name: Check unused resources
         run: bash Ningmeng/ci/check-unused.sh
 
+      - name: Check percent formatting
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/format-check"
+          swiftc -O -o "${out}" Ningmeng/Shared/Format.swift Ningmeng/ci/FormatCheck/main.swift
+          "${out}" &
+          pid=$!
+          for _ in 1 2 3 4 5; do
+            if ! kill -0 "${pid}" 2>/dev/null; then
+              wait "${pid}"
+              exit $?
+            fi
+            sleep 1
+          done
+          kill -9 "${pid}" || true
+          echo "Format.percent did not return within 5 seconds"
+          exit 1
+
       - name: Build Ningmeng Release
         run: |
           set -euo pipefail
@@ -113,19 +131,19 @@ jobs:
           echo "APP_BUNDLE_KB=${app_kb}"
 
           mkdir -p dist
-          rm -f dist/ningmeng-1.0.0.dmg
+          rm -f dist/ningmeng-1.0.1.dmg
           hdiutil create \
             -volname "Ningmeng" \
             -srcfolder "${app}" \
             -ov \
             -format UDZO \
-            dist/ningmeng-1.0.0.dmg
-          ls -lh dist/ningmeng-1.0.0.dmg
-          echo "DMG_BYTES=$(stat -f%z dist/ningmeng-1.0.0.dmg)"
+            dist/ningmeng-1.0.1.dmg
+          ls -lh dist/ningmeng-1.0.1.dmg
+          echo "DMG_BYTES=$(stat -f%z dist/ningmeng-1.0.1.dmg)"
 
-      - name: Upload ningmeng-1.0.0
+      - name: Upload ningmeng-1.0.1
         uses: actions/upload-artifact@v4
         with:
-          name: ningmeng-1.0.0
-          path: dist/ningmeng-1.0.0.dmg
+          name: ningmeng-1.0.1
+          path: dist/ningmeng-1.0.1.dmg
           if-no-files-found: error

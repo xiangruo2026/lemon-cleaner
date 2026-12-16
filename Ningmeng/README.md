@@ -29,12 +29,12 @@
 
 桌面小组件有小号、中号、大号，跟随当前风格。中号和大号在内存旁有一个小「释放」；小号没有。小组件允许系统去掉背景，这样在「系统设置 → 外观 → 图标与小组件样式」里选「透明」时可以变成透明玻璃。
 
-版本号是 1.0.0。设置里可以对照本仓库的 GitHub Releases 手动检查更新；每天自动检查默认关闭。没有常驻的更新进程。
+版本号是 1.0.1。设置里可以对照本仓库的 GitHub Releases 手动检查更新；每天自动检查默认关闭。没有常驻的更新进程。
 
 ## 下载和安装
 
-- 安装包：[ningmeng-1.0.0.dmg](https://github.com/xiangruo2026/lemon-cleaner/releases/download/ningmeng-v1.0.0/ningmeng-1.0.0.dmg)
-- 发布页：[柠檬 1.0.0（预览版）](https://github.com/xiangruo2026/lemon-cleaner/releases/tag/ningmeng-v1.0.0)
+- 安装包：[ningmeng-1.0.1.dmg](https://github.com/xiangruo2026/lemon-cleaner/releases/download/ningmeng-v1.0.1/ningmeng-1.0.1.dmg)
+- 发布页：[柠檬 1.0.1（预览版）](https://github.com/xiangruo2026/lemon-cleaner/releases/tag/ningmeng-v1.0.1)
 
 安装包是临时签名（ad-hoc）。第一次打开时，在访达里对「柠檬」按住 Control 点按，再选择「打开」。点「释放」时会弹出管理员密码。
 
@@ -51,7 +51,7 @@
 
 工作流是 [`.github/workflows/ningmeng.yml`](../.github/workflows/ningmeng.yml)。在 `ningmeng-monitor` 的 push、指向该分支或 `master` 的 pull request，以及手动 `workflow_dispatch` 时运行。Runner 标签是 `xcode-27`。
 
-通过后会做未使用资源检查、临时签名，并上传 `ningmeng-1.0.0.dmg`。
+通过后会检查百分比格式化不会卡住，做未使用资源检查、临时签名，并上传 `ningmeng-1.0.1.dmg`。
 
 ## 相关应用
 

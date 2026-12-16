@@ -6,11 +6,17 @@ enum Format {
 
     static func percent(_ value: Double?) -> String {
         guard let value else { return "—" }
-        return "\(Int(value.rounded()))%"
+        return percentText(value)
     }
 
     static func percent(_ fraction: Double) -> String {
-        percent(fraction * 100)
+        // Do not call percent(_:) here. A Double argument selects this
+        // overload again, and the panel never finishes opening.
+        percentText(fraction * 100)
+    }
+
+    private static func percentText(_ value: Double) -> String {
+        "\(Int(value.rounded()))%"
     }
 
     static func temp(_ value: Double?) -> String {

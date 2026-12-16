@@ -6,8 +6,8 @@
 
 ## 下载
 
-- 安装包：[ningmeng-1.0.0.dmg](https://github.com/xiangruo2026/lemon-cleaner/releases/download/ningmeng-v1.0.0/ningmeng-1.0.0.dmg)
-- 发布页：[柠檬 1.0.0（预览版）](https://github.com/xiangruo2026/lemon-cleaner/releases/tag/ningmeng-v1.0.0)
+- 安装包：[ningmeng-1.0.1.dmg](https://github.com/xiangruo2026/lemon-cleaner/releases/download/ningmeng-v1.0.1/ningmeng-1.0.1.dmg)
+- 发布页：[柠檬 1.0.1（预览版）](https://github.com/xiangruo2026/lemon-cleaner/releases/tag/ningmeng-v1.0.1)
 
 只支持 **macOS 27**。安装包是临时签名（ad-hoc）。第一次打开时，在访达里对「柠檬」按住 Control 点按，再选择「打开」。点「释放」时，系统会要求输入管理员密码。
 
