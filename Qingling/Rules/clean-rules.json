@@ -1,0 +1,280 @@
+{
+  "groups": [
+    {
+      "id": "system",
+      "title": "系统垃圾",
+      "items": [
+        {
+          "id": "user-cache",
+          "title": "用户缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches",
+          "roots": ["~/Library/Caches"],
+          "mode": "contents"
+        },
+        {
+          "id": "user-log",
+          "title": "用户日志",
+          "policy": "recommend",
+          "displayPath": "~/Library/Logs",
+          "roots": ["~/Library/Logs"],
+          "mode": "contents"
+        },
+        {
+          "id": "system-log",
+          "title": "系统日志与诊断报告",
+          "policy": "admin",
+          "displayPath": "/Library/Logs",
+          "roots": ["/Library/Logs", "/private/var/log"],
+          "mode": "admin",
+          "note": "需要管理员权限，本次跳过"
+        },
+        {
+          "id": "ios-photo-cache",
+          "title": "iOS 照片缓存",
+          "policy": "recommend",
+          "displayPath": "~/Pictures/iPod Photo Cache",
+          "roots": ["~/Pictures/iPod Photo Cache"],
+          "mode": "contents"
+        },
+        {
+          "id": "ios-ipsw",
+          "title": "iOS 软件升级数据缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/iTunes",
+          "roots": ["~/Library/iTunes"],
+          "mode": "search",
+          "onlySuffix": ".ipsw"
+        },
+        {
+          "id": "ios-backup",
+          "title": "iOS 设备备份",
+          "policy": "caution",
+          "displayPath": "~/Library/Application Support/MobileSync/Backup",
+          "roots": ["~/Library/Application Support/MobileSync/Backup"],
+          "mode": "contents",
+          "note": "清理前请确认这些备份都可以不要"
+        },
+        {
+          "id": "trash",
+          "title": "废纸篓",
+          "policy": "caution",
+          "displayPath": "~/.Trash",
+          "roots": ["~/.Trash"],
+          "mode": "blocked",
+          "note": "文件已经在废纸篓里。青零不会直接清空，请在访达中操作"
+        },
+        {
+          "id": "downloads",
+          "title": "下载文件夹",
+          "policy": "caution",
+          "displayPath": "~/Downloads",
+          "roots": ["~/Downloads"],
+          "mode": "contents",
+          "note": "会把下载目录里的项目移入废纸篓"
+        }
+      ]
+    },
+    {
+      "id": "developer",
+      "title": "开发工具",
+      "items": [
+        {
+          "id": "xcode-derived",
+          "title": "Xcode DerivedData",
+          "policy": "recommend",
+          "displayPath": "~/Library/Developer/Xcode/DerivedData",
+          "roots": ["~/Library/Developer/Xcode/DerivedData"],
+          "mode": "contents"
+        },
+        {
+          "id": "xcode-cache",
+          "title": "Xcode 缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/com.apple.dt.Xcode",
+          "roots": ["~/Library/Caches/com.apple.dt.Xcode"],
+          "mode": "item"
+        },
+        {
+          "id": "sketch-cache",
+          "title": "Sketch 缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/com.bohemiancoding.sketch3",
+          "roots": ["~/Library/Caches/com.bohemiancoding.sketch3"],
+          "mode": "item"
+        },
+        {
+          "id": "sketch-log",
+          "title": "Sketch 日志",
+          "policy": "recommend",
+          "displayPath": "~/Library/Logs/com.bohemiancoding.sketch3",
+          "roots": [
+            "~/Library/Logs/com.bohemiancoding.sketch3",
+            "~/Library/Application Support/com.bohemiancoding.sketch3/crash.log"
+          ],
+          "mode": "item"
+        },
+        {
+          "id": "ios-device-support",
+          "title": "iOS DeviceSupport",
+          "policy": "caution",
+          "displayPath": "~/Library/Developer/Xcode/iOS DeviceSupport",
+          "roots": ["~/Library/Developer/Xcode/iOS DeviceSupport"],
+          "mode": "contents"
+        },
+        {
+          "id": "macos-device-support",
+          "title": "macOS DeviceSupport",
+          "policy": "caution",
+          "displayPath": "~/Library/Developer/Xcode/macOS DeviceSupport",
+          "roots": ["~/Library/Developer/Xcode/macOS DeviceSupport"],
+          "mode": "contents"
+        },
+        {
+          "id": "xcode-archives",
+          "title": "Xcode Archives",
+          "policy": "caution",
+          "displayPath": "~/Library/Developer/Xcode/Archives",
+          "roots": ["~/Library/Developer/Xcode/Archives"],
+          "mode": "search",
+          "onlySuffix": ".xcarchive"
+        },
+        {
+          "id": "device-logs",
+          "title": "设备日志",
+          "policy": "caution",
+          "displayPath": "~/Library/Developer/Xcode/iOS Device Logs",
+          "roots": [
+            "~/Library/Developer/Xcode/iOS Device Logs",
+            "~/Library/Developer/Xcode/DeviceLogs"
+          ],
+          "mode": "contents"
+        },
+        {
+          "id": "doc-cache",
+          "title": "Xcode 文档缓存",
+          "policy": "caution",
+          "displayPath": "~/Library/Developer/Xcode/DocumentationCache",
+          "roots": ["~/Library/Developer/Xcode/DocumentationCache"],
+          "mode": "item"
+        },
+        {
+          "id": "simulator-cache",
+          "title": "模拟器缓存",
+          "policy": "caution",
+          "displayPath": "~/Library/Developer/CoreSimulator/Caches",
+          "roots": ["~/Library/Developer/CoreSimulator/Caches"],
+          "mode": "contents"
+        },
+        {
+          "id": "simulator-devices",
+          "title": "模拟器设备数据",
+          "policy": "caution",
+          "displayPath": "~/Library/Developer/CoreSimulator/Devices",
+          "roots": ["~/Library/Developer/CoreSimulator/Devices"],
+          "mode": "contents",
+          "note": "包含模拟器里的应用数据，清空废纸篓前可以找回"
+        },
+        {
+          "id": "simulator-runtimes",
+          "title": "模拟器运行时",
+          "policy": "admin",
+          "displayPath": "/Library/Developer/CoreSimulator/Profiles/Runtimes",
+          "roots": ["/Library/Developer/CoreSimulator/Profiles/Runtimes"],
+          "mode": "admin",
+          "note": "需要管理员权限，本次跳过"
+        }
+      ]
+    },
+    {
+      "id": "internet",
+      "title": "上网垃圾",
+      "items": [
+        {
+          "id": "safari-cache",
+          "title": "Safari 缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/com.apple.Safari",
+          "roots": [
+            "~/Library/Caches/com.apple.Safari",
+            "~/Library/Caches/Metadata/Safari",
+            "~/Library/Containers/com.apple.Safari.CacheDeleteExtension",
+            "~/Library/Caches/com.apple.Safari.SafeBrowsing",
+            "~/Library/Caches/com.apple.safaridavclient"
+          ],
+          "mode": "item"
+        },
+        {
+          "id": "chrome-cache",
+          "title": "Chrome 缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/Google/Chrome",
+          "roots": [
+            "~/Library/Caches/Google/Chrome",
+            "~/Library/Caches/com.google.Chrome"
+          ],
+          "mode": "item"
+        },
+        {
+          "id": "edge-cache",
+          "title": "Edge 缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/Microsoft Edge",
+          "roots": ["~/Library/Caches/Microsoft Edge"],
+          "mode": "item"
+        },
+        {
+          "id": "firefox-cache",
+          "title": "Firefox 缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/Firefox",
+          "roots": [
+            "~/Library/Caches/Firefox",
+            "~/Library/Application Support/Firefox/Profiles/*/cache2"
+          ],
+          "mode": "item"
+        },
+        {
+          "id": "opera-cache",
+          "title": "Opera 缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/com.operasoftware.Opera",
+          "roots": [
+            "~/Library/Caches/com.operasoftware.Opera",
+            "~/Library/Caches/Opera"
+          ],
+          "mode": "item"
+        },
+        {
+          "id": "qq-cache",
+          "title": "QQ 浏览器缓存",
+          "policy": "recommend",
+          "displayPath": "~/Library/Caches/QQBrowser2",
+          "roots": ["~/Library/Caches/QQBrowser2"],
+          "mode": "item"
+        },
+        {
+          "id": "mail-cache",
+          "title": "Mail 附件下载",
+          "policy": "caution",
+          "displayPath": "~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads",
+          "roots": [
+            "~/Library/Containers/com.apple.mail/Data/Library/Mail Downloads",
+            "~/Library/Containers/com.apple.Mail/Data/Library/Mail Downloads"
+          ],
+          "mode": "contents",
+          "note": "只移动已经下载的附件缓存，不删除邮件"
+        },
+        {
+          "id": "download-log",
+          "title": "下载日志",
+          "policy": "recommend",
+          "displayPath": "~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2",
+          "roots": ["~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2"],
+          "mode": "item",
+          "note": "隔离事件日志，不删除已经下载的文件"
+        }
+      ]
+    }
+  ]
+}
