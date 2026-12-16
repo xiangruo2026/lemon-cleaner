@@ -350,26 +350,36 @@ final class AppModel {
         checkForUpdates()
     }
 
+    private var releaseWatches: [DispatchSourceFileSystemObject] = []
+
     private func watchReleaseRequests() {
         ReleaseBridge.onRequest = {
             AppModel.shared.consumeReleaseRequest()
         }
-        guard releaseWatch == nil, let dir = SnapshotStore.directory() else { return }
-        let fd = open(dir.path, O_EVTONLY)
-        guard fd >= 0 else { return }
-        let source = DispatchSource.makeFileSystemObjectSource(
-            fileDescriptor: fd,
-            eventMask: .write,
-            queue: .main
-        )
-        source.setEventHandler {
-            AppModel.shared.consumeReleaseRequest()
+        guard releaseWatches.isEmpty else { return }
+        let fm = FileManager.default
+        for dir in SnapshotStore.releaseDirectories() {
+            try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+            let fd = open(dir.path, O_EVTONLY)
+            guard fd >= 0 else { continue }
+            let source = DispatchSource.makeFileSystemObjectSource(
+                fileDescriptor: fd,
+                eventMask: .write,
+                queue: .main
+            )
+            source.setEventHandler {
+                // Snapshot writes also touch these directories. Only release when
+                // release.request is actually present; takeReleaseRequest does not
+                // create files, so this handler cannot retrigger itself.
+                AppModel.shared.consumeReleaseRequest()
+            }
+            source.setCancelHandler {
+                close(fd)
+            }
+            source.resume()
+            releaseWatches.append(source)
         }
-        source.setCancelHandler {
-            close(fd)
-        }
-        source.resume()
-        releaseWatch = source
+        releaseWatch = releaseWatches.first
     }
 
     private func consumeReleaseRequest() {
