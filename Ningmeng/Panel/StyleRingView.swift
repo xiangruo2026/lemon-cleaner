@@ -14,8 +14,15 @@ struct StyleRingView: View {
                     .offset(x: -112, y: -38)
                 satellite(title: "内存", value: Format.percent(snap.memoryFraction))
                     .offset(x: -108, y: 64)
-                satellite(title: "磁盘", value: Format.diskFreeValue(snap.diskFree), caption: "GB 可用")
-                    .offset(x: 102, y: 70)
+                Button {
+                    model.openQingling()
+                } label: {
+                    satellite(title: "磁盘", value: Format.diskFreeValue(snap.diskFree), caption: "GB 可用")
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("打开青零")
+                .offset(x: 102, y: 70)
                 networkBubble(snap)
                     .offset(x: 116, y: -24)
                 RingGauge(fraction: snap.cpuFraction, color: Palette.cpu(.ring), lineWidth: 9) {
@@ -42,11 +49,11 @@ struct StyleRingView: View {
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
-                PillButton(title: "释放", color: Palette.button(.ring), help: "清理磁盘缓存，需要管理员确认") {
+                PillButton(title: "释放", color: Palette.button(.ring), help: "清理磁盘缓存，不需要密码") {
                     model.releaseMemory()
                 }
             }
-            TopAppList(apps: model.topApps, color: Palette.appBar(.ring))
+            TopAppList(apps: model.topApps, color: Palette.appBar(.ring), quit: { model.forceQuit($0) })
         }
     }
 

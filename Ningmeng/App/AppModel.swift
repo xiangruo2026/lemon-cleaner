@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import Darwin
 import Foundation
 import Observation
@@ -135,24 +136,72 @@ final class AppModel {
         }
     }
 
+    @ObservationIgnored private var settingsWindow: NSWindow?
+
     func showSettings() {
-        NSApp.activate(ignoringOtherApps: true)
-        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
         status?.close()
+        if settingsWindow == nil {
+            let window = NSWindow(
+                contentRect: NSRect(x: 0, y: 0, width: 520, height: 620),
+                styleMask: [.titled, .closable, .miniaturizable],
+                backing: .buffered,
+                defer: false
+            )
+            window.title = "柠檬设置"
+            window.isReleasedWhenClosed = false
+            window.contentView = NSHostingView(rootView: SettingsView(model: .shared))
+            window.center()
+            settingsWindow = window
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        settingsWindow?.makeKeyAndOrderFront(nil)
+        settingsWindow?.orderFrontRegardless()
     }
 
     func quit() {
         NSApp.terminate(nil)
     }
 
+    func openQingling() {
+        status?.close()
+        if let url = URL(string: "qingling://clean"), NSWorkspace.shared.open(url) {
+            return
+        }
+        let app = URL(fileURLWithPath: "/Applications/Qingling.app")
+        guard FileManager.default.fileExists(atPath: app.path) else { return }
+        NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
+    }
+
+
+    func forceQuit(_ app: MemoryApp) {
+        let pid = app.pid
+        guard pid > 0, pid != ProcessInfo.processInfo.processIdentifier else { return }
+        if let running = NSRunningApplication(processIdentifier: pid) {
+            if !running.forceTerminate() {
+                kill(pid, SIGKILL)
+            }
+        } else {
+            kill(pid, SIGKILL)
+        }
+        topApps.removeAll { $0.pid == pid }
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            let sample = await engine.sample(includeTopApps: panelOpen)
+            apply(sample)
+        }
+    }
+
+
     func releaseMemory() {
         guard !releasing else { return }
         releasing = true
-        NSApp.activate(ignoringOtherApps: true)
-        let ok = MemoryRelease.purge()
-        releasing = false
-        updateMessage = ok ? "已请求系统释放缓存" : updateMessage
+        updateMessage = "正在释放…"
         Task {
+            let ok = await Task.detached(priority: .userInitiated) {
+                MemoryRelease.purge()
+            }.value
+            releasing = false
+            updateMessage = ok ? "已请求系统释放缓存" : "释放没有完成"
             let sample = await engine.sample(includeTopApps: panelOpen)
             apply(sample)
             WidgetCenter.shared.reloadAllTimelines()

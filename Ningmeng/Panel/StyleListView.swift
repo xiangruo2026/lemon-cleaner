@@ -42,27 +42,34 @@ struct StyleListView: View {
                     Text(Format.percent(snap.memoryFraction))
                         .font(.system(size: 13, weight: .semibold))
                         .monospacedDigit()
-                    PillButton(title: "释放", color: Palette.button(.list), help: "清理磁盘缓存，需要管理员确认") {
+                    PillButton(title: "释放", color: Palette.button(.list), help: "清理磁盘缓存，不需要密码") {
                         model.releaseMemory()
                     }
                 }
                 BarTrack(fraction: snap.memoryFraction, color: Palette.memory(.list))
             }
 
-            TopAppList(apps: model.topApps, color: Palette.appBar(.list))
+            TopAppList(apps: model.topApps, color: Palette.appBar(.list), quit: { model.forceQuit($0) })
 
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text("磁盘")
-                        .font(.system(size: 13))
-                    Spacer(minLength: 0)
-                    Text(Format.diskAvailable(snap.diskFree))
-                        .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
+            Button {
+                model.openQingling()
+            } label: {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text("磁盘")
+                            .font(.system(size: 13))
+                        Spacer(minLength: 0)
+                        Text(Format.diskAvailable(snap.diskFree))
+                            .font(.system(size: 12))
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    }
+                    BarTrack(fraction: snap.diskUsedFraction, color: Palette.disk(.list))
                 }
-                BarTrack(fraction: snap.diskUsedFraction, color: Palette.disk(.list))
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .help("打开青零")
 
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
