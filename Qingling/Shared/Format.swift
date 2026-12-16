@@ -61,6 +61,13 @@ enum Format {
         return "\(seconds / 60) 分 \(seconds % 60) 秒"
     }
 
+    static func capacity(important: Int64?, fallback: Int?) -> UInt64 {
+        if let important {
+            return UInt64(max(Int64(0), important))
+        }
+        return UInt64(max(0, fallback ?? 0))
+    }
+
     static func tilde(_ path: String) -> String {
         let home = NSHomeDirectory()
         if path == home { return "~" }

@@ -48,10 +48,9 @@ enum PrivacyScanner {
         guard !unique.isEmpty else {
             return PrivacyOutcome(removed: 0, skipped: ["没有可清理的记录"], backupFailed: false)
         }
-        guard let backup = makeBackup(unique) else {
+        guard makeBackup(unique) else {
             return PrivacyOutcome(removed: 0, skipped: ["备份没有移入废纸篓，已停止清理"], backupFailed: true)
         }
-        _ = backup
         var removed = 0
         var skipped: [String] = []
         for database in databases {

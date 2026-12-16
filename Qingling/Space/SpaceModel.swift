@@ -144,6 +144,7 @@ final class SpaceModel {
             url: current ?? URL(fileURLWithPath: "/"),
             bytes: bytes,
             isDirectory: true,
+            isPackage: false,
             synthetic: true
         ))
         return large.sorted { $0.bytes > $1.bytes }

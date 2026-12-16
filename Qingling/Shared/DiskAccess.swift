@@ -53,7 +53,10 @@ enum VolumeStats {
             .volumeTotalCapacityKey,
         ]
         let values = try? home.resourceValues(forKeys: keys)
-        let available = UInt64(max(0, values?.volumeAvailableCapacityForImportantUsage ?? values?.volumeAvailableCapacity ?? 0))
+        let available = Format.capacity(
+            important: values?.volumeAvailableCapacityForImportantUsage,
+            fallback: values?.volumeAvailableCapacity
+        )
         let total = UInt64(max(0, values?.volumeTotalCapacity ?? 0))
         let name = values?.volumeName ?? "Macintosh HD"
         return Snapshot(name: name, available: available, total: total)

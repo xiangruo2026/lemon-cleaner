@@ -16,7 +16,10 @@ enum SpaceScanner {
             let values = try? url.resourceValues(forKeys: keys)
             if values?.volumeIsLocal == false { continue }
             let name = values?.volumeName ?? url.lastPathComponent
-            let available = UInt64(max(0, values?.volumeAvailableCapacityForImportantUsage ?? values?.volumeAvailableCapacity ?? 0))
+            let available = Format.capacity(
+                important: values?.volumeAvailableCapacityForImportantUsage,
+                fallback: values?.volumeAvailableCapacity
+            )
             let total = UInt64(max(0, values?.volumeTotalCapacity ?? 0))
             result.append(VolumeInfo(name: name, root: url, available: available, total: total))
         }
