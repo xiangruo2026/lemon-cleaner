@@ -13,6 +13,10 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                Toggle("圆环流光", isOn: $model.flowGlowEnabled)
+                Text("沿圆角边框流动的四色彗星光带。只在圆环风格且面板打开时绘制；关闭后不占刷新。")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("面板透明度 \(Int(model.transparency * 100))")
                     Slider(value: $model.transparency, in: 0.15...0.85)

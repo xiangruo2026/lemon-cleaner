@@ -109,6 +109,7 @@ struct MetricsSnapshot: Codable, Equatable, Sendable {
 enum PrefKey {
     static let style = "style"
     static let transparency = "transparency"
+    static let flowGlowEnabled = "flowGlowEnabled"
     static let refreshSeconds = "refreshSeconds"
     static let autoUpdate = "autoUpdateCheck"
     static let lastUpdateCheck = "lastUpdateCheckAt"

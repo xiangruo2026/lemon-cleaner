@@ -33,6 +33,14 @@ final class AppModel {
     var transparency: Double = 0.58 {
         didSet { persistNumber(transparency, key: PrefKey.transparency, range: 0.15...0.85) }
     }
+    /// Border comet glow on the ring style. Default on; pause when panel closed or toggle off.
+    var flowGlowEnabled = true {
+        didSet {
+            guard !loading else { return }
+            Prefs.store.set(flowGlowEnabled, forKey: PrefKey.flowGlowEnabled)
+            onContentChange?()
+        }
+    }
     var refreshSeconds: Double = 2 {
         didSet { persistNumber(refreshSeconds, key: PrefKey.refreshSeconds, range: 1...15) }
     }
@@ -292,7 +300,7 @@ final class AppModel {
         onMenuTitle?(menuTitle)
         onContentChange?()
         let now = Date()
-        if now.timeIntervalSince(lastWidgetReload) > 15 * 60 {
+        if now.timeIntervalSince(lastWidgetReload) > 90 {
             lastWidgetReload = now
             WidgetCenter.shared.reloadAllTimelines()
         }
@@ -304,6 +312,9 @@ final class AppModel {
         }
         if Prefs.store.object(forKey: PrefKey.transparency) != nil {
             transparency = min(0.85, max(0.15, Prefs.store.double(forKey: PrefKey.transparency)))
+        }
+        if Prefs.store.object(forKey: PrefKey.flowGlowEnabled) != nil {
+            flowGlowEnabled = Prefs.store.bool(forKey: PrefKey.flowGlowEnabled)
         }
         if Prefs.store.object(forKey: PrefKey.refreshSeconds) != nil {
             let stored = Prefs.store.double(forKey: PrefKey.refreshSeconds)

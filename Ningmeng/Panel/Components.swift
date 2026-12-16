@@ -2,16 +2,24 @@ import AppKit
 import SwiftUI
 
 struct PanelMaterial: NSViewRepresentable {
+    var intensity: Double
+
     func makeNSView(context: Context) -> NSVisualEffectView {
         let view = NSVisualEffectView()
-        view.material = .popover
+        view.material = .hudWindow
         view.blendingMode = .behindWindow
         view.state = .active
         view.isEmphasized = true
+        view.alphaValue = CGFloat(intensity)
         return view
     }
 
-    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {
+        view.alphaValue = CGFloat(intensity)
+        view.material = .hudWindow
+        view.blendingMode = .behindWindow
+        view.state = .active
+    }
 }
 
 struct PanelChrome<Content: View>: View {
@@ -20,8 +28,12 @@ struct PanelChrome<Content: View>: View {
 
     var body: some View {
         content
-            .background(PanelMaterial())
-            .background(Color(nsColor: .windowBackgroundColor).opacity(overlay))
+            .background {
+                ZStack {
+                    PanelMaterial(intensity: materialIntensity)
+                    Color(nsColor: .windowBackgroundColor).opacity(solidOpacity)
+                }
+            }
             .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
@@ -29,8 +41,19 @@ struct PanelChrome<Content: View>: View {
             )
     }
 
-    private var overlay: Double {
-        min(0.72, max(0, 0.82 - transparency))
+    /// Slider 0.15...0.85 mapped to 0...1 (higher = more see-through).
+    private var t: Double {
+        min(1, max(0, (transparency - 0.15) / 0.70))
+    }
+
+    /// VisualEffectView alpha: nearly solid at low transparency, airy at high.
+    private var materialIntensity: Double {
+        0.92 - t * 0.72
+    }
+
+    /// Solid tint on top of the material; drops quickly so the slider is obvious.
+    private var solidOpacity: Double {
+        0.78 * (1 - t) * (1 - t)
     }
 }
 

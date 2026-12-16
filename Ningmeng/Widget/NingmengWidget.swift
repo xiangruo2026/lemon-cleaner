@@ -19,7 +19,7 @@ struct NingmengProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<NingmengEntry>) -> Void) {
         let snapshot = SnapshotStore.load() ?? .empty
         let entry = NingmengEntry(date: Date(), snapshot: snapshot)
-        let next = Date().addingTimeInterval(15 * 60)
+        let next = Date().addingTimeInterval(90)
         completion(Timeline(entries: [entry], policy: .after(next)))
     }
 }

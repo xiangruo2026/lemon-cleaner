@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PanelView: View {
     @Bindable var model: AppModel
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         PanelChrome(transparency: model.transparency) {
@@ -25,6 +26,16 @@ struct PanelView: View {
                 )
             }
             .frame(width: 360)
+        }
+        .overlay {
+            if model.style == .ring && model.flowGlowEnabled {
+                FlowGlowOverlay(
+                    cornerRadius: 22,
+                    isActive: model.panelOpen,
+                    isLight: scheme == .light
+                )
+                .padding(1)
+            }
         }
     }
 }

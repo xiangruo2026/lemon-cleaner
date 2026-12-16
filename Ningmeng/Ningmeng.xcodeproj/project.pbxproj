@@ -39,6 +39,7 @@
 		A10000000000000000000052 /* build */ = {isa = PBXBuildFile; fileRef = A10000000000000000000014; };
 		A10000000000000000000053 /* build */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001B; };
 		A10000000000000000000054 /* NingmengWidget.appex in Embed */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001D /* NingmengWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+A10000000000000000000056 /* build */ = {isa = PBXBuildFile; fileRef = A10000000000000000000055; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -71,6 +72,7 @@
 		A1000000000000000000001B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Widget/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
 		A1000000000000000000001C /* Ningmeng.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ningmeng.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000000000000000000001D /* NingmengWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NingmengWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+A10000000000000000000055 /* FlowGlowOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Panel/FlowGlowOverlay.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -104,6 +106,7 @@
 				A10000000000000000000019,
 				A1000000000000000000001A,
 				A1000000000000000000001B,
+				A10000000000000000000055,
 				A10000000000000000000022 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -145,6 +148,7 @@
 				A10000000000000000000047,
 				A10000000000000000000048,
 				A10000000000000000000049,
+				A10000000000000000000056,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
