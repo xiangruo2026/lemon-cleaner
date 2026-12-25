@@ -30,7 +30,7 @@ struct PanelView: View {
         // Always reserve the halo margin so toggling the glow does not resize the panel.
         .padding(FlowGlowOverlay.outset)
         .overlay {
-            if model.style == .ring && model.flowGlowEnabled {
+            if model.style == .ring && model.flowGlowEnabled && model.panelOpen {
                 FlowGlowOverlay(
                     cornerRadius: 22,
                     isActive: model.panelOpen,

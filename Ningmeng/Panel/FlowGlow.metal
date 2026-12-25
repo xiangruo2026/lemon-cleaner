@@ -180,7 +180,7 @@ static half4 glowBody(float2 position, half4 src,
     float outerLimit = (38.0f + (114.0f - 38.0f) * ratioClamped) * hiBoost * (1.15f + (0.55f - 1.15f) * sharpNorm);
     float wideGain = pow(ratioClamped, 1.45f) * max(1.0f, haloRatio) * 0.92f * (1.28f + (0.20f - 1.28f) * sharpNorm);
 
-    float maxOut = margin + 1.0f;
+    float maxOut = margin;
     float minIn = -3.0f;
 
     float rx = position.x - cx;

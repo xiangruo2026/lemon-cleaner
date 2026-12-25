@@ -24,7 +24,12 @@ struct PanelMaterial: NSViewRepresentable {
 
 struct PanelChrome<Content: View>: View {
     var transparency: Double
+    @Environment(\.colorScheme) private var scheme
     @ViewBuilder var content: Content
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: 22, style: .circular)
+    }
 
     var body: some View {
         content
@@ -34,11 +39,29 @@ struct PanelChrome<Content: View>: View {
                     Color(nsColor: .windowBackgroundColor).opacity(solidOpacity)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .clipShape(shape)
             .overlay(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(Color.white.opacity(0.18), lineWidth: 1)
+                shape.stroke(Color.white.opacity(0.18), lineWidth: 1)
             )
+            .background {
+                // Outward-only drop shadow around the panel rect, punched out
+                // inside so it never darkens the translucent frosted glass.
+                ZStack {
+                    shape
+                        .fill(Color.black)
+                        .shadow(
+                            color: Color.black.opacity(scheme == .dark ? 0.50 : 0.20),
+                            radius: 12,
+                            x: 0,
+                            y: 5
+                        )
+                    shape
+                        .fill(Color.black)
+                        .blendMode(.destinationOut)
+                }
+                .compositingGroup()
+                .allowsHitTesting(false)
+            }
     }
 
     /// Slider 0.15...0.85 mapped to 0...1 (higher = more see-through).

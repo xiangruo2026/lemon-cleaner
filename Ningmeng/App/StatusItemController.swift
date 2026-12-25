@@ -71,7 +71,10 @@ final class StatusItemController: NSObject {
         )
         panel.isOpaque = false
         panel.backgroundColor = .clear
-        panel.hasShadow = true
+        // Do not use WindowServer's alpha-mask shadow: it traces the outer alpha
+        // contour of FlowGlowOverlay's soft halo into a hard grey outline ring.
+        // PanelChrome draws its own drop shadow around the rounded panel instead.
+        panel.hasShadow = false
         panel.level = .statusBar
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         panel.hidesOnDeactivate = false

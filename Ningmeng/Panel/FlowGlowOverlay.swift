@@ -27,11 +27,11 @@ struct FlowGlowOverlay: View {
     @Environment(\.displayScale) private var displayScale
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: isActive ? 1.0 / 24.0 : 3600, paused: !isActive)) { timeline in
-            let phase = timeline.date.timeIntervalSinceReferenceDate / periodSec
-            let p = phase - floor(phase)
-            GeometryReader { geo in
-                let size = geo.size
+        GeometryReader { geo in
+            let size = geo.size
+            TimelineView(.animation(minimumInterval: isActive ? 1.0 / 24.0 : 3600, paused: !isActive)) { timeline in
+                let phase = timeline.date.timeIntervalSinceReferenceDate / periodSec
+                let p = phase - floor(phase)
                 Rectangle()
                     .fill(Color.white)
                     .colorEffect(
@@ -43,8 +43,8 @@ struct FlowGlowOverlay: View {
                             .float4(Float(weights.blue), Float(weights.green), Float(weights.yellow), Float(weights.red))
                         )
                     )
+                    .opacity(isActive ? 1 : 0)
             }
-            .opacity(isActive ? 1 : 0)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
